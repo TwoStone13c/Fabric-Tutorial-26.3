@@ -3,7 +3,7 @@ package net.twostone13c.tutorialmod;
 import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.resources.Identifier;
-
+import net.twostone13c.tutorialmod.item.ModItems;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -13,6 +13,7 @@ public class TutorialMod implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ModItems.registerModItems();
 	}
 
 	public static Identifier id(String path) {
