@@ -1,4 +1,10 @@
 {
   "item.tutorialmod.fluorite": "Fluorite",
-  "item.tutorialmod.raw_fluorite": "Raw Fluorite"
+  "item.tutorialmod.raw_fluorite": "Raw Fluorite",
+  
+  "block.tutorialmod.fluorite_block": "Block of Fluorite",
+  
+  
+  "creativemodetab.tutorialmod.fluorite_items": "Fluorite Tutorial Items",
+  "creativemodetab.tutorialmod.fluorite_blocks": "Fluorite Tutorial Blocks"
 }
