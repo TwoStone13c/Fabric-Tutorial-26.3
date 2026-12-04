@@ -1,6 +1,5 @@
 package net.twostone13c.tutorialmod.block;
 
-import com.mojang.datafixers.types.Func;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -8,7 +7,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.BlockCollisions;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -29,11 +27,11 @@ public class ModBlocks {
 			properties -> new Block(properties.strength(3f)
 					.requiresCorrectToolForDrops()));
 
-	public static final Block END_FLUORITE_ORE = registerBlock("end_fluorite_ore",
+	public static final Block FLUORITE_END_ORE = registerBlock("end_fluorite_ore",
 			properties -> new Block(properties.strength(3f, 9f)
 					.requiresCorrectToolForDrops()));
 
-	public static final Block NETHER_FLUORITE_ORE = registerBlock("nether_fluorite_ore",
+	public static final Block FLUORITE_NETHER_ORE = registerBlock("nether_fluorite_ore",
 			properties -> new Block(properties.strength(0.4f, 0.4f)
 					.requiresCorrectToolForDrops()));
 	

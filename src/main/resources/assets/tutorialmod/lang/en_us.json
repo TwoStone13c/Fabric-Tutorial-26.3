@@ -5,8 +5,8 @@
   "block.tutorialmod.fluorite_block": "Block of Fluorite",
   "block.tutorialmod.raw_fluorite_block": "Block of Raw Fluorite",
   "block.tutorialmod.fluorite_ore": "Fluorite Ore",
-  "block.tutorialmod.end_fluorite_ore": "End Fluorite Ore",
-  "block.tutorialmod.nether_fluorite_ore": "Nether Fluorite Ore",
+  "block.tutorialmod.fluorite_end_ore": "Fluorite End Ore",
+  "block.tutorialmod.fluorite_nether_ore": "Fluorite Nether Ore",
   
   
   "creativemodetab.tutorialmod.fluorite_items": "Fluorite Tutorial Items",

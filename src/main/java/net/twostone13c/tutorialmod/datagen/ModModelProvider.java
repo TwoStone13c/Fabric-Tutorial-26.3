@@ -18,8 +18,8 @@ public class ModModelProvider extends FabricModelProvider {
 		blockModelGenerators.createTrivialCube(ModBlocks.FLUORITE_BLOCK);
 		blockModelGenerators.createTrivialCube(ModBlocks.RAW_FLUORITE_BLOCK);
 		blockModelGenerators.createTrivialCube(ModBlocks.FLUORITE_ORE);
-		blockModelGenerators.createTrivialCube(ModBlocks.END_FLUORITE_ORE);
-		blockModelGenerators.createTrivialCube(ModBlocks.NETHER_FLUORITE_ORE);
+		blockModelGenerators.createTrivialCube(ModBlocks.FLUORITE_END_ORE);
+		blockModelGenerators.createTrivialCube(ModBlocks.FLUORITE_NETHER_ORE);
 	}
 
 	@Override

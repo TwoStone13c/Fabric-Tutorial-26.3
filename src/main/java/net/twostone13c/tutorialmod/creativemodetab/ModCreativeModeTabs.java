@@ -32,8 +32,8 @@ public class ModCreativeModeTabs {
 						output.accept(ModBlocks.FLUORITE_BLOCK);
 						output.accept(ModBlocks.RAW_FLUORITE_BLOCK);
 						output.accept(ModBlocks.FLUORITE_ORE);
-						output.accept(ModBlocks.END_FLUORITE_ORE);
-						output.accept(ModBlocks.NETHER_FLUORITE_ORE);
+						output.accept(ModBlocks.FLUORITE_END_ORE);
+						output.accept(ModBlocks.FLUORITE_NETHER_ORE);
 					})
 					.build());
 	
