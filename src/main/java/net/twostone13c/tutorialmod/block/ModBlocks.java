@@ -27,11 +27,11 @@ public class ModBlocks {
 			properties -> new Block(properties.strength(3f)
 					.requiresCorrectToolForDrops()));
 
-	public static final Block FLUORITE_END_ORE = registerBlock("end_fluorite_ore",
+	public static final Block FLUORITE_END_ORE = registerBlock("fluorite_end_ore",
 			properties -> new Block(properties.strength(3f, 9f)
 					.requiresCorrectToolForDrops()));
 
-	public static final Block FLUORITE_NETHER_ORE = registerBlock("nether_fluorite_ore",
+	public static final Block FLUORITE_NETHER_ORE = registerBlock("fluorite_nether_ore",
 			properties -> new Block(properties.strength(0.4f, 0.4f)
 					.requiresCorrectToolForDrops()));
 	
