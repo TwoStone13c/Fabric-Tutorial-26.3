@@ -21,6 +21,21 @@ public class ModBlocks {
 			properties -> new Block(properties.strength(4f)
 					.requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
 	
+	public static final Block RAW_FLUORITE_BLOCK = registerBlock("raw_fluorite_block",
+			properties -> new Block(properties.strength(3f)
+					.requiresCorrectToolForDrops()));
+	
+	public static final Block FLUORITE_ORE = registerBlock("fluorite_ore",
+			properties -> new Block(properties.strength(3f)
+					.requiresCorrectToolForDrops()));
+
+	public static final Block END_FLUORITE_ORE = registerBlock("end_fluorite_ore",
+			properties -> new Block(properties.strength(3f, 9f)
+					.requiresCorrectToolForDrops()));
+
+	public static final Block NETHER_FLUORITE_ORE = registerBlock("nether_fluorite_ore",
+			properties -> new Block(properties.strength(0.4f, 0.4f)
+					.requiresCorrectToolForDrops()));
 	
 	private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> function) {
 		Block toRegister 
