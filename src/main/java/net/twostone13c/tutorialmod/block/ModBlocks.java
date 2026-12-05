@@ -20,7 +20,6 @@ public class ModBlocks {
 	public static final Block FLUORITE_BLOCK = registerBlock("fluorite_block",
 			properties -> new Block(properties.strength(4f)
 					.requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
-	
 	public static final Block RAW_FLUORITE_BLOCK = registerBlock("raw_fluorite_block",
 			properties -> new Block(properties.strength(3f)
 					.requiresCorrectToolForDrops()));
@@ -33,10 +32,10 @@ public class ModBlocks {
 					properties.strength(4f).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
 
 	public static final Block FLUORITE_NETHER_ORE = registerBlock("fluorite_nether_ore",
-			properties -> new DropExperienceBlock(UniformInt.of(1, 5),
-					properties.strength(3f).requiresCorrectToolForDrops()));
+			properties -> new DropExperienceBlock(UniformInt.of(5, 10),
+					properties.strength(3f).requiresCorrectToolForDrops().sound(SoundType.NETHER_GOLD_ORE)));
 	public static final Block FLUORITE_END_ORE = registerBlock("fluorite_end_ore",
-			properties -> new DropExperienceBlock(UniformInt.of(4, 8),
+			properties -> new DropExperienceBlock(UniformInt.of(10, 15),
 					properties.strength(6f).requiresCorrectToolForDrops()));
 
 
