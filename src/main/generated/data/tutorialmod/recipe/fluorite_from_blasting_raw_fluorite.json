@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:blasting",
+  "category": "blocks",
+  "cookingtime": 75,
+  "experience": 2.5,
+  "group": "fluorite",
+  "ingredient": "tutorialmod:raw_fluorite",
+  "result": {
+    "id": "tutorialmod:fluorite"
+  }
+}
