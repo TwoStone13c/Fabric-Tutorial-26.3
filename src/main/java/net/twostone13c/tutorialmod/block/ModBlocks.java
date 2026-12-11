@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.twostone13c.tutorialmod.TutorialMod;
+import net.twostone13c.tutorialmod.block.custom.MagicBlock;
 
 import java.util.function.Function;
 
@@ -43,6 +44,12 @@ public class ModBlocks {
 					.strength(4, 6)
 					.requiresCorrectToolForDrops()
 					.sound(SoundType.DEEPSLATE_BRICKS)));
+
+	public static final Block MAGIC_BLOCK = registerBlock("magic_block",
+			properties -> new MagicBlock(properties
+					.strength(2f)
+					.requiresCorrectToolForDrops()
+					.sound(SoundType.AMETHYST)));
 
 	private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> function) {
 		Block toRegister 
