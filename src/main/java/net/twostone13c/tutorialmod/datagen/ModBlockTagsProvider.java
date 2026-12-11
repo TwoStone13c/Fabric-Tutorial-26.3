@@ -12,11 +12,11 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
 
-public class ModBLockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
+public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
 
 	
 	
-	public ModBLockTagsProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
+	public ModBlockTagsProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
 		super(output, registryLookupFuture);
 	}
 
