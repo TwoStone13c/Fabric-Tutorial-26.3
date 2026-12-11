@@ -1,6 +1,5 @@
 package net.twostone13c.tutorialmod.datagen;
 
-import com.sun.jna.platform.win32.WinUser;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.advancements.Advancement;
@@ -60,6 +59,28 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(Items.STICK), has(Items.STICK))
 						.group("fluorite")
 						.save(output, "fluorite_quadrupler");
+
+				shaped(RecipeCategory.TOOLS, ModItems.CHISEL)
+						.pattern("F")
+						.pattern("I")
+						.pattern("S")
+						.define('F', ModItems.FLUORITE)
+						.define('I', Items.IRON_INGOT)
+						.define('S', Items.STICK)
+						.unlockedBy(getHasName(ModItems.FLUORITE), has(ModItems.FLUORITE))
+						.unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+						.unlockedBy(getHasName(Items.STICK), has(Items.STICK))
+						.group("fluorite")
+						.save(output);
+
+				shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORITE_BRICKS, 4)
+						.pattern("FF")
+						.pattern("FF")
+						.define('F', ModBlocks.FLUORITE_BLOCK)
+						.unlockedBy(getHasName(ModBlocks.FLUORITE_BLOCK), has(ModBlocks.FLUORITE_BLOCK))
+						.save(output);
+
+				stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORITE_BRICKS, ModBlocks.FLUORITE_BLOCK);
 			}
 		};
 	}

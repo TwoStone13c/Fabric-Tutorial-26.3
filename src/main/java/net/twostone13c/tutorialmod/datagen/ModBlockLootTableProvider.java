@@ -25,7 +25,8 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
 	public void generate() {
 		dropSelf(ModBlocks.FLUORITE_BLOCK);
 		dropSelf(ModBlocks.RAW_FLUORITE_BLOCK);
-		
+		dropSelf(ModBlocks.FLUORITE_BRICKS);
+
 		add(ModBlocks.FLUORITE_ORE, createOreDrop(ModBlocks.FLUORITE_ORE, ModItems.RAW_FLUORITE));
 		add(ModBlocks.FLUORITE_DEEPSLATE_ORE, createOreDrop(ModBlocks.FLUORITE_DEEPSLATE_ORE, ModItems.RAW_FLUORITE));
 		add(ModBlocks.FLUORITE_END_ORE, this.createOreDrops(ModBlocks.FLUORITE_END_ORE, ModItems.RAW_FLUORITE, 6, 10));

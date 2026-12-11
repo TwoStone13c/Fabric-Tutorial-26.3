@@ -1,0 +1,50 @@
+package net.twostone13c.tutorialmod.item.custom;
+
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.twostone13c.tutorialmod.block.ModBlocks;
+import org.jspecify.annotations.NonNull;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class ChiselItem extends Item {
+    public static Map<Block, Block> CHISEL_MAP = new HashMap<>(Map.ofEntries(
+            Map.entry(Blocks.STONE, Blocks.STONE_BRICKS),
+            Map.entry(Blocks.DEEPSLATE, Blocks.DEEPSLATE_BRICKS),
+            Map.entry(Blocks.END_STONE, Blocks.END_STONE_BRICKS),
+            Map.entry(Blocks.NETHERRACK, Blocks.NETHER_BRICKS),
+            Map.entry(Blocks.PACKED_MUD, Blocks.MUD_BRICKS),
+            Map.entry(Blocks.POLISHED_BLACKSTONE, Blocks.POLISHED_BLACKSTONE_BRICKS),
+            Map.entry(Blocks.TUFF, Blocks.TUFF_BRICKS),
+            Map.entry(Blocks.PRISMARINE, Blocks.PRISMARINE_BRICKS),
+            Map.entry(Blocks.QUARTZ_BLOCK, Blocks.QUARTZ_BRICKS),
+            Map.entry(Blocks.RESIN_CLUMP, Blocks.RESIN_BRICKS), // Ensure RESIN_CLUMP is a Block type
+            Map.entry(Blocks.CLAY, Blocks.BRICKS),
+            Map.entry(ModBlocks.FLUORITE_BLOCK, ModBlocks.FLUORITE_BRICKS),
+            Map.entry(Blocks.IRON_BLOCK, Blocks.DIAMOND_BLOCK)
+    ));
+
+    public ChiselItem(Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    public @NonNull InteractionResult useOn(UseOnContext context) {
+        Level level = context.getLevel();
+        Block clickedBlock = level.getBlockState(context.getClickedPos()).getBlock();
+
+        if (CHISEL_MAP.containsKey(clickedBlock) && !level.isClientSide()) {
+            level.setBlockAndUpdate(context.getClickedPos(), CHISEL_MAP.get(clickedBlock).defaultBlockState());
+
+            assert context.getPlayer() != null;
+            context.getItemInHand().hurtAndBreak(1, context.getPlayer(), context.getHand());
+        }
+
+        return InteractionResult.SUCCESS;
+    }
+}

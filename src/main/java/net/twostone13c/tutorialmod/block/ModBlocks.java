@@ -38,6 +38,11 @@ public class ModBlocks {
 			properties -> new DropExperienceBlock(UniformInt.of(10, 15),
 					properties.strength(6f).requiresCorrectToolForDrops()));
 
+	public static final Block FLUORITE_BRICKS = registerBlock("fluorite_bricks",
+			properties -> new Block(properties
+					.strength(4, 6)
+					.requiresCorrectToolForDrops()
+					.sound(SoundType.DEEPSLATE_BRICKS)));
 
 	private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> function) {
 		Block toRegister 

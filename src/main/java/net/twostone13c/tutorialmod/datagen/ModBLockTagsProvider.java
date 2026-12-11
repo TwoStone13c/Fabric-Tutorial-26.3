@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
 import net.twostone13c.tutorialmod.block.ModBlocks;
+import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -20,22 +21,24 @@ public class ModBLockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
 	}
 
 	@Override
-	protected void addTags(HolderLookup.Provider registries) {
+	protected void addTags(HolderLookup.@NonNull Provider registries) {
 		builder(BlockTags.MINEABLE_WITH_PICKAXE)
 				.add(key(ModBlocks.FLUORITE_BLOCK))
 				.add(key(ModBlocks.RAW_FLUORITE_BLOCK))
 				.add(key(ModBlocks.FLUORITE_ORE))
 				.add(key(ModBlocks.FLUORITE_DEEPSLATE_ORE))
 				.add(key(ModBlocks.FLUORITE_END_ORE))
-				.add(key(ModBlocks.FLUORITE_NETHER_ORE));
-		
+				.add(key(ModBlocks.FLUORITE_NETHER_ORE))
+				.add(key(ModBlocks.FLUORITE_BRICKS));
+
 		builder(BlockTags.NEEDS_IRON_TOOL)
 				.add(key(ModBlocks.FLUORITE_ORE))
 				.add(key(ModBlocks.FLUORITE_DEEPSLATE_ORE))
 				.add(key(ModBlocks.RAW_FLUORITE_BLOCK))
 				.add(key(ModBlocks.FLUORITE_BLOCK))
-				.add(key(ModBlocks.FLUORITE_NETHER_ORE));
-		
+				.add(key(ModBlocks.FLUORITE_NETHER_ORE))
+				.add(key(ModBlocks.FLUORITE_BRICKS));
+
 		builder(BlockTags.NEEDS_DIAMOND_TOOL)
 				.add(key(ModBlocks.FLUORITE_END_ORE));
 	}

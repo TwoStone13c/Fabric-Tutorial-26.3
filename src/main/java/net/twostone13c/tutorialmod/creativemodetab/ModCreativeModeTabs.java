@@ -20,6 +20,7 @@ public class ModCreativeModeTabs {
 					.displayItems((parameters, output) -> {
 						output.accept(ModItems.FLUORITE);
 						output.accept(ModItems.RAW_FLUORITE);
+						output.accept(ModItems.CHISEL);
 					})
 					.build());
 	
@@ -35,6 +36,7 @@ public class ModCreativeModeTabs {
 						output.accept(ModBlocks.FLUORITE_DEEPSLATE_ORE);
 						output.accept(ModBlocks.FLUORITE_END_ORE);
 						output.accept(ModBlocks.FLUORITE_NETHER_ORE);
+						output.accept(ModBlocks.FLUORITE_BRICKS);
 					})
 					.build());
 	
