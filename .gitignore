@@ -1,40 +1,45 @@
-# gradle
-
+# Gradle
 .gradle/
 build/
 out/
 classes/
+!gradle/wrapper/gradle-wrapper.jar
 
-# eclipse
+# Fabric & Datagen
+.fabric/
+run/
+run-client/
+run-server/
+run-datagen/
+logs/
+src/main/generated/.cache/
 
-*.launch
-
-# idea
-
+# IntelliJ IDEA
 .idea/
 *.iml
 *.ipr
 *.iws
+*.iur
 
-# vscode
-
+# Eclipse
 .settings/
-.vscode/
-bin/
 .classpath
 .project
+*.launch
+bin/
 
-# macos
+# VS Code
+.vscode/
 
-*.DS_Store
-
-# fabric
-
-run/
-
-# java
-
+# Java Crash & Profiling Logs
 hs_err_*.log
 replay_*.log
 *.hprof
 *.jfr
+
+# OS Files
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+*~
