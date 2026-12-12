@@ -12,9 +12,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.DropExperienceBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.twostone13c.tutorialmod.TutorialMod;
 import net.twostone13c.tutorialmod.block.custom.MagicBlock;
@@ -26,6 +24,12 @@ import java.util.function.Function;
 public class ModBlocks {
 	public static final Block FLUORITE_BLOCK = registerBlock("fluorite_block",
 			properties -> new Block(properties.strength(4f)
+					.requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
+	public static final Block FLUORITE_STAIRS = registerBlock("fluorite_stairs",
+			properties -> new StairBlock(ModBlocks.FLUORITE_BLOCK.defaultBlockState() ,properties.strength(4f)
+					.requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
+	public static final Block FLUORITE_SLAB = registerBlock("fluorite_slabs",
+			properties -> new SlabBlock(properties.strength(4f)
 					.requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
 	public static final Block RAW_FLUORITE_BLOCK = registerBlock("raw_fluorite_block",
 			properties -> new Block(properties.strength(3f)

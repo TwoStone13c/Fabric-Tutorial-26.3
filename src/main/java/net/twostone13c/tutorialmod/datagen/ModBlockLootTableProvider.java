@@ -24,6 +24,8 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
 	@Override
 	public void generate() {
 		dropSelf(ModBlocks.FLUORITE_BLOCK);
+		dropSelf(ModBlocks.FLUORITE_STAIRS);
+		add(ModBlocks.FLUORITE_SLAB, this::createSlabItemTable);
 		dropSelf(ModBlocks.RAW_FLUORITE_BLOCK);
 		dropSelf(ModBlocks.FLUORITE_BRICKS);
 		dropSelf(ModBlocks.MAGIC_BLOCK);

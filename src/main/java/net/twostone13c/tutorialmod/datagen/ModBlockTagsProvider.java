@@ -30,7 +30,9 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
 				.add(key(ModBlocks.FLUORITE_END_ORE))
 				.add(key(ModBlocks.FLUORITE_NETHER_ORE))
 				.add(key(ModBlocks.FLUORITE_BRICKS))
-				.add(key(ModBlocks.MAGIC_BLOCK));
+				.add(key(ModBlocks.MAGIC_BLOCK))
+				.add(key(ModBlocks.FLUORITE_STAIRS))
+				.add(key(ModBlocks.FLUORITE_SLAB));
 
 		builder(BlockTags.NEEDS_IRON_TOOL)
 				.add(key(ModBlocks.FLUORITE_ORE))
@@ -43,6 +45,12 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
 
 		builder(BlockTags.NEEDS_DIAMOND_TOOL)
 				.add(key(ModBlocks.FLUORITE_END_ORE));
+
+		builder(BlockTags.STAIRS)
+				.add(key(ModBlocks.FLUORITE_STAIRS));
+
+		builder(BlockTags.SLABS)
+				.add(key(ModBlocks.FLUORITE_SLAB));
 	}
 
 	private ResourceKey<Block> key(Block block) {

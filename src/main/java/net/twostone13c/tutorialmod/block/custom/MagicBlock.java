@@ -17,7 +17,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import net.twostone13c.tutorialmod.item.ModItems;
+import net.twostone13c.tutorialmod.tags.ModTags;
 import org.jspecify.annotations.NonNull;
 
 public class MagicBlock extends Block {
@@ -61,6 +61,6 @@ public class MagicBlock extends Block {
     }
 
     private boolean isValidItem(ItemStack item) {
-        return item.is(ModItems.FLUORITE) || item.is(Items.IRON_INGOT);
+        return item.is(ModTags.Items.TRANSFORMABLE_ITEMS);
     }
 }

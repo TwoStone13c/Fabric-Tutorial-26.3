@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "tutorialmod:block/fluorite_slabs"
+    },
+    "type=double": {
+      "model": "tutorialmod:block/fluorite_block"
+    },
+    "type=top": {
+      "model": "tutorialmod:block/fluorite_slabs_top"
+    }
+  }
+}

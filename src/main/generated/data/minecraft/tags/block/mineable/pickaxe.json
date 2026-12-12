@@ -7,6 +7,8 @@
     "tutorialmod:fluorite_end_ore",
     "tutorialmod:fluorite_nether_ore",
     "tutorialmod:fluorite_bricks",
-    "tutorialmod:magic_block"
+    "tutorialmod:magic_block",
+    "tutorialmod:fluorite_stairs",
+    "tutorialmod:fluorite_slabs"
   ]
 }

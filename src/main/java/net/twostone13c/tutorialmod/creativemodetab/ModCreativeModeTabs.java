@@ -33,6 +33,8 @@ public class ModCreativeModeTabs {
 					.title(Component.translatable("creativemodetab.tutorialmod.fluorite_blocks"))
 					.displayItems((parameters, output) -> {
 						output.accept(ModBlocks.FLUORITE_BLOCK);
+						output.accept(ModBlocks.FLUORITE_STAIRS);
+						output.accept(ModBlocks.FLUORITE_SLAB);
 						output.accept(ModBlocks.RAW_FLUORITE_BLOCK);
 						output.accept(ModBlocks.FLUORITE_ORE);
 						output.accept(ModBlocks.FLUORITE_DEEPSLATE_ORE);
