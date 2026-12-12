@@ -25,7 +25,10 @@ public class TutorialMod implements ModInitializer {
 		ModBlocks.registerModBlocks();
 
 		PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) -> {
-			if (!world.isClientSide() && !player.isCreative() && state.is(Blocks.BEDROCK)) {
+			if (!world.isClientSide()
+					&& !player.isCreative()
+					&& state.is(Blocks.BEDROCK)
+					&& player.getMainHandItem().is(ModItems.OBSIDIAN_PICKAXE)) {
 				Block.popResource(world, pos, new ItemStack(Blocks.BEDROCK));
 			}
 		});
