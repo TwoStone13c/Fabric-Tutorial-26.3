@@ -1,7 +1,12 @@
 package net.twostone13c.tutorialmod.item.custom;
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -11,6 +16,7 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Consumer;
 
 public class ChiselItem extends Item {
     public static Map<Block, Block> CHISEL_MAP = new HashMap<>(Map.ofEntries(
@@ -47,4 +53,15 @@ public class ChiselItem extends Item {
 
         return InteractionResult.SUCCESS;
     }
+
+	@Override
+	public void appendHoverText(@NonNull ItemStack itemStack, @NonNull TooltipContext context, @NonNull TooltipDisplay display,
+	                            @NonNull Consumer<Component> builder, @NonNull TooltipFlag tooltipFlag) {
+		if (Minecraft.getInstance().hasShiftDown())
+			builder.accept(Component.translatable("tooltip.tutorialmod.chisel.shift_down"));
+		else
+			builder.accept(Component.translatable("tooltip.tutorialmod.chisel"));
+
+		super.appendHoverText(itemStack, context, display, builder, tooltipFlag);
+	}
 }

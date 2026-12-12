@@ -15,5 +15,10 @@
   "block.tutorialmod.magic_block": "Magic Block",
 
   "creativemodetab.tutorialmod.fluorite_items": "Fluorite Items",
-  "creativemodetab.tutorialmod.fluorite_blocks": "Fluorite Blocks"
+  "creativemodetab.tutorialmod.fluorite_blocks": "Fluorite Blocks",
+
+  "tooltip.tutorialmod.chisel": "Press §eShift§r for more Information!",
+  "tooltip.tutorialmod.chisel.shift_down": "Chisels Blocks into other Blocks",
+  "tooltip.tutorialmod.strawberry": "This is delicious!",
+  "tooltip.tutorialmod.magic_block": "This Block seems quite §2§n§oMAGICAL§r"
 }
