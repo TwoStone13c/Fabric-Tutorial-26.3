@@ -10,6 +10,7 @@ modding tutorial series.
 - Fluorite blocks and bricks
 - Fluorite ore variants for the Overworld, Deepslate, Nether, and End
 - Smelting, blasting, crafting, and stonecutting recipes for fluorite materials
+- A new food item
 - A custom **Chisel** that converts supported blocks into bricks
 - A **Magic Block** that:
   - Applies the Glowing effect to players
