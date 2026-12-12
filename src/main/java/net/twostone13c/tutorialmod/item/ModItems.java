@@ -9,6 +9,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.twostone13c.tutorialmod.TutorialMod;
+import net.twostone13c.tutorialmod.datagen.ModFuelsDataProvider;
 import net.twostone13c.tutorialmod.food.ModFoods;
 import net.twostone13c.tutorialmod.item.custom.ChiselItem;
 
@@ -23,6 +24,10 @@ public class ModItems {
 
 	public static final Item STRAWBERRY = registerItem("strawberry", properties -> new Item(properties
 			.food(ModFoods.STRAWBERRY, ModFoods.STRAWBERRY_CONSUMABLE)));
+
+	public static final Item COMBUSTIBLE_SPORES = registerItem("combustible_spores", properties -> new Item(properties
+			.cookingFuel(ModFuelsDataProvider.COMBUSTIBLE_SPORES_BURN_TIME)
+			.stacksTo(16)));
 
 	private static Item registerItem(String name, Function<Item.Properties, Item> function) {
 		return Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TutorialMod.MOD_ID, name),

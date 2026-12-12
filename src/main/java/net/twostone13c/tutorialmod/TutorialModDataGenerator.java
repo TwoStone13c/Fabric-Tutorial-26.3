@@ -2,10 +2,7 @@ package net.twostone13c.tutorialmod;
 
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
-import net.twostone13c.tutorialmod.datagen.ModBlockTagsProvider;
-import net.twostone13c.tutorialmod.datagen.ModBlockLootTableProvider;
-import net.twostone13c.tutorialmod.datagen.ModModelProvider;
-import net.twostone13c.tutorialmod.datagen.ModRecipeProvider;
+import net.twostone13c.tutorialmod.datagen.*;
 
 public class TutorialModDataGenerator implements DataGeneratorEntrypoint {
 	@Override
@@ -16,5 +13,6 @@ public class TutorialModDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(ModBlockTagsProvider::new);
 		pack.addProvider(ModBlockLootTableProvider::new);
 		pack.addProvider(ModRecipeProvider::new);
+		pack.addProvider(ModFuelsDataProvider::new);
 	}
 }
