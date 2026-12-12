@@ -39,6 +39,9 @@ public class ModItems {
 		}
 	});
 
+	public static final Item OBSIDIAN_PICKAXE = registerItem("obsidian_pickaxe", properties -> new Item(properties
+			.pickaxe(ModToolMaterials.OBSIDIAN, 5.0f, -1.8f)));
+
 	public static final Item COMBUSTIBLE_SPORES = registerItem("combustible_spores", properties -> new Item(properties
 			.cookingFuel(ModFuelsDataProvider.COMBUSTIBLE_SPORES_BURN_TIME)
 			.stacksTo(16)));
@@ -52,6 +55,12 @@ public class ModItems {
 	
 	public static void registerModItems() {
 		TutorialMod.LOGGER.info("Registering Mod Items for " + TutorialMod.MOD_ID);
+
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(
+				output -> {
+					output.accept(OBSIDIAN_PICKAXE);
+				}
+		);
 
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(
 				output -> {

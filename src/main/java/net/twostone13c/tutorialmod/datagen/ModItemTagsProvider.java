@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.twostone13c.tutorialmod.item.ModItems;
@@ -25,6 +26,12 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
 				.add(key(Items.IRON_INGOT))
 				.add(key(Items.COAL))
 				.add(key(Items.BRICK));
+
+		builder(ModTags.Items.OBSIDIAN_TOOL_MATERIALS)
+				.add(key(Items.OBSIDIAN));
+
+		builder(ItemTags.PICKAXES)
+				.add(key(ModItems.OBSIDIAN_PICKAXE));
 	}
 
 	private ResourceKey<Item> key(Item item) {

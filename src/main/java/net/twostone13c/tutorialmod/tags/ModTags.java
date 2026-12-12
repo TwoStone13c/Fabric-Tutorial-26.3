@@ -9,13 +9,16 @@ import net.twostone13c.tutorialmod.TutorialMod;
 
 public class ModTags {
 	public static class Blocks {
-		private TagKey<Block> createTag(String name) {
+		public static final TagKey<Block> INCORRECT_FOR_OBSIDIAN_TOOL = createTag("incorrect_for_obsidian_tool");
+
+		private static TagKey<Block> createTag(String name) {
 			return TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(TutorialMod.MOD_ID, name));
 		}
 	}
 
 	public static class Items {
 		public static final TagKey<Item> TRANSFORMABLE_ITEMS = createTag("transformable_items");
+		public static final TagKey<Item> OBSIDIAN_TOOL_MATERIALS = createTag("obsidian_tool_materials");
 
 		private static TagKey<Item> createTag(String name) {
 			return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(TutorialMod.MOD_ID, name));

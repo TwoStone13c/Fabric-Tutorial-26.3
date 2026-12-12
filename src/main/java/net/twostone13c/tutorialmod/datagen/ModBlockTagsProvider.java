@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
 import net.twostone13c.tutorialmod.block.ModBlocks;
+import net.twostone13c.tutorialmod.tags.ModTags;
 import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
@@ -45,6 +46,9 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
 
 		builder(BlockTags.NEEDS_DIAMOND_TOOL)
 				.add(key(ModBlocks.FLUORITE_END_ORE));
+
+		builder(ModTags.Blocks.INCORRECT_FOR_OBSIDIAN_TOOL)
+				.addOptionalTag(BlockTags.INCORRECT_FOR_DIAMOND_TOOL);
 
 		builder(BlockTags.STAIRS)
 				.add(key(ModBlocks.FLUORITE_STAIRS));

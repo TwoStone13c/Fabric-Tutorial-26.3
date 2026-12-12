@@ -1,0 +1,15 @@
+package net.twostone13c.tutorialmod.item;
+
+import net.minecraft.world.item.ToolMaterial;
+import net.twostone13c.tutorialmod.tags.ModTags;
+
+public class ModToolMaterials {
+	public static final ToolMaterial OBSIDIAN = new ToolMaterial(
+			ModTags.Blocks.INCORRECT_FOR_OBSIDIAN_TOOL,
+			25000,
+			20.0f,
+			6.0F,
+			20,
+			ModTags.Items.OBSIDIAN_TOOL_MATERIALS
+	);
+}

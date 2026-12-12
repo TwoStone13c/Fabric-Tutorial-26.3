@@ -89,6 +89,16 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.save(output);
 
 				slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORITE_SLAB, ModBlocks.FLUORITE_BLOCK);
+
+				shaped(RecipeCategory.TOOLS, ModItems.OBSIDIAN_PICKAXE)
+						.pattern("OOO")
+						.pattern(" S ")
+						.pattern(" S ")
+						.define('O', Items.OBSIDIAN)
+						.define('S', Items.STICK)
+						.unlockedBy(getHasName(Items.OBSIDIAN), has(Items.OBSIDIAN))
+						.unlockedBy(getHasName(Items.STICK), has(Items.STICK))
+						.save(output);
 			}
 		};
 	}

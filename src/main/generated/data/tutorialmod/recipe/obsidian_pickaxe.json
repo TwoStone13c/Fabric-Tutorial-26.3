@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "O": "minecraft:obsidian",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "OOO",
+    " S ",
+    " S "
+  ],
+  "result": {
+    "id": "tutorialmod:obsidian_pickaxe"
+  }
+}
