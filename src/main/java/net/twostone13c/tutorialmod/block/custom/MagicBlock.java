@@ -9,6 +9,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -50,8 +51,8 @@ public class MagicBlock extends Block {
 
     @Override
     public void stepOn(@NonNull Level level, @NonNull BlockPos pos, @NonNull BlockState onState, @NonNull Entity entity) {
-        if (entity instanceof Player player)
-            player.addEffect(new MobEffectInstance(MobEffects.GLOWING, 300));
+        if (entity instanceof LivingEntity livingEntity)
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.GLOWING, 300));
 
         if (entity instanceof ItemEntity itemEntity)
             if (isValidItem(itemEntity.getItem()))
