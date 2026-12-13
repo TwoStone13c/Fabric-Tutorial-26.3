@@ -5,7 +5,8 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
 import net.twostone13c.tutorialmod.TutorialMod;
 import net.twostone13c.tutorialmod.block.ModBlocks;
 import net.twostone13c.tutorialmod.item.ModItems;
@@ -34,6 +35,8 @@ public class ModCreativeModeTabs {
 						output.accept(ModBlocks.FLUORITE_BLOCK);
 						output.accept(ModBlocks.FLUORITE_STAIRS);
 						output.accept(ModBlocks.FLUORITE_SLAB);
+						output.accept(ModBlocks.FLUORITE_BUTTON);
+						output.accept(ModBlocks.FLUORITE_PRESSURE_PLATE);
 						output.accept(ModBlocks.RAW_FLUORITE_BLOCK);
 						output.accept(ModBlocks.FLUORITE_ORE);
 						output.accept(ModBlocks.FLUORITE_DEEPSLATE_ORE);

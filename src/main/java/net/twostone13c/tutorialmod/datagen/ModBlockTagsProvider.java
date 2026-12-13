@@ -55,6 +55,12 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
 
 		builder(BlockTags.SLABS)
 				.add(key(ModBlocks.FLUORITE_SLAB));
+
+		builder(BlockTags.PRESSURE_PLATES)
+				.add(key(ModBlocks.FLUORITE_PRESSURE_PLATE));
+
+		builder(BlockTags.BUTTONS)
+				.add(key(ModBlocks.FLUORITE_BUTTON));
 	}
 
 	private ResourceKey<Block> key(Block block) {

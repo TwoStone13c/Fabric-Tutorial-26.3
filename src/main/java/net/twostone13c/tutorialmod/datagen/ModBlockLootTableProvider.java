@@ -8,7 +8,8 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.functions.*;
+import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
+import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.twostone13c.tutorialmod.block.ModBlocks;
 import net.twostone13c.tutorialmod.item.ModItems;
@@ -25,6 +26,8 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
 		dropSelf(ModBlocks.FLUORITE_BLOCK);
 		dropSelf(ModBlocks.FLUORITE_STAIRS);
 		add(ModBlocks.FLUORITE_SLAB, this::createSlabItemTable);
+		dropSelf(ModBlocks.FLUORITE_PRESSURE_PLATE);
+		dropSelf(ModBlocks.FLUORITE_BUTTON);
 		dropSelf(ModBlocks.RAW_FLUORITE_BLOCK);
 		dropSelf(ModBlocks.FLUORITE_BRICKS);
 		dropSelf(ModBlocks.MAGIC_BLOCK);
