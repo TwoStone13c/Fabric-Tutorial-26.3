@@ -4,10 +4,8 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.storage.loot.providers.number.ints.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
+import net.minecraft.resources.*;
+import net.minecraft.world.level.storage.loot.providers.number.ints.*;
 import net.twostone13c.tutorialmod.TutorialMod;
 import org.jspecify.annotations.NonNull;
 

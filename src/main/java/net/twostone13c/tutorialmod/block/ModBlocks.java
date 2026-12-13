@@ -1,16 +1,11 @@
 package net.twostone13c.tutorialmod.block;
 
 import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.*;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.*;
 import net.minecraft.util.valueproviders.UniformInt;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -18,8 +13,7 @@ import net.twostone13c.tutorialmod.TutorialMod;
 import net.twostone13c.tutorialmod.block.custom.MagicBlock;
 import org.jspecify.annotations.NonNull;
 
-import java.util.function.Consumer;
-import java.util.function.Function;
+import java.util.function.*;
 
 public class ModBlocks {
 	public static final Block FLUORITE_BLOCK = registerBlock("fluorite_block",

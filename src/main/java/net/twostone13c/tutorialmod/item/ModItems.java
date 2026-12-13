@@ -2,15 +2,10 @@ package net.twostone13c.tutorialmod.item;
 
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.*;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.resources.*;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.twostone13c.tutorialmod.TutorialMod;
 import net.twostone13c.tutorialmod.datagen.ModFuelsDataProvider;
@@ -18,8 +13,7 @@ import net.twostone13c.tutorialmod.food.ModFoods;
 import net.twostone13c.tutorialmod.item.custom.ChiselItem;
 import org.jspecify.annotations.NonNull;
 
-import java.util.function.Consumer;
-import java.util.function.Function;
+import java.util.function.*;
 
 public class ModItems {
 	public static final Item FLUORITE = registerItem("fluorite", Item::new);
