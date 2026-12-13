@@ -25,8 +25,7 @@ public abstract class BedrockMiningMixin {
 		if (state.is(Blocks.BEDROCK)
 				&& !player.isCreative()
 				&& player.getMainHandItem().is(ModItems.OBSIDIAN_PICKAXE)) {
-			// Scale the custom tool's speed (20) to the chosen bedrock mining speed (15).
-			float miningSpeed = player.getDestroySpeed(Blocks.OBSIDIAN.defaultBlockState()) * 15.0F / 20.0F;
+			float miningSpeed = player.getDestroySpeed(Blocks.OBSIDIAN.defaultBlockState());
 			cir.setReturnValue(miningSpeed / 50.0F / 30.0F);
 		}
 	}
