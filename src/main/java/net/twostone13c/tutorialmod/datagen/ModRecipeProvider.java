@@ -99,6 +99,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(Items.OBSIDIAN), has(Items.OBSIDIAN))
 						.unlockedBy(getHasName(Items.STICK), has(Items.STICK))
 						.save(output);
+
+				stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORITE_STAIRS, ModBlocks.FLUORITE_BLOCK);
+				stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORITE_SLAB, ModBlocks.FLUORITE_BLOCK);
 			}
 		};
 	}
