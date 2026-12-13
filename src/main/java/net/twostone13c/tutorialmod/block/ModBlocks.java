@@ -28,7 +28,7 @@ public class ModBlocks {
 	public static final Block FLUORITE_STAIRS = registerBlock("fluorite_stairs",
 			properties -> new StairBlock(ModBlocks.FLUORITE_BLOCK.defaultBlockState() ,properties.strength(4f)
 					.requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
-	public static final Block FLUORITE_SLAB = registerBlock("fluorite_slabs",
+	public static final Block FLUORITE_SLAB = registerBlock("fluorite_slab",
 			properties -> new SlabBlock(properties.strength(4f)
 					.requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
 	public static final Block RAW_FLUORITE_BLOCK = registerBlock("raw_fluorite_block",

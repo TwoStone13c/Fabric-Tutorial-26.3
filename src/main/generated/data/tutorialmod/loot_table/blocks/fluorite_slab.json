@@ -10,7 +10,7 @@
               "type": "minecraft:set_count",
               "condition": {
                 "type": "minecraft:match_block",
-                "blocks": "tutorialmod:fluorite_slabs",
+                "blocks": "tutorialmod:fluorite_slab",
                 "state": {
                   "type": "double"
                 }
@@ -21,7 +21,7 @@
               "type": "minecraft:explosion_decay"
             }
           ],
-          "name": "tutorialmod:fluorite_slabs"
+          "name": "tutorialmod:fluorite_slab"
         }
       ],
       "rolls": 1
