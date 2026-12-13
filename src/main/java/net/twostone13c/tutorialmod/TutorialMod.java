@@ -1,8 +1,12 @@
 package net.twostone13c.tutorialmod;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.twostone13c.tutorialmod.block.ModBlocks;
 import net.twostone13c.tutorialmod.creativemodetab.ModCreativeModeTabs;
 import net.twostone13c.tutorialmod.item.ModItems;
@@ -19,6 +23,15 @@ public class TutorialMod implements ModInitializer {
 		
 		ModItems.registerModItems();
 		ModBlocks.registerModBlocks();
+
+		PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) -> {
+			if (!world.isClientSide()
+					&& !player.isCreative()
+					&& state.is(Blocks.BEDROCK)
+					&& player.getMainHandItem().is(ModItems.OBSIDIAN_PICKAXE)) {
+				Block.popResource(world, pos, new ItemStack(Blocks.BEDROCK));
+			}
+		});
 	}
 
 	public static Identifier id(String path) {
