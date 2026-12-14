@@ -12,4 +12,13 @@ public class ModToolMaterials {
 			20,
 			ModTags.Items.OBSIDIAN_TOOL_MATERIALS
 	);
+
+	public static final ToolMaterial BEDROCK = new ToolMaterial(
+		ModTags.Blocks.INCORRECT_FOR_BEDROCK_TOOL,
+			1000000,
+			75.0f,
+			20.0f,
+			50,
+			ModTags.Items.BEDROCK_TOOL_MATERIALS
+	);
 }

@@ -107,6 +107,16 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(Items.STICK), has(Items.STICK))
 						.save(output);
 
+				shaped(RecipeCategory.TOOLS, ModItems.BEDROCK_PICKAXE)
+						.pattern("BBB")
+						.pattern(" S ")
+						.pattern(" S ")
+						.define('B', Items.BEDROCK)
+						.define('S', Items.STICK)
+						.unlockedBy(getHasName(Items.BEDROCK), has(Items.BEDROCK))
+						.unlockedBy(getHasName(Items.STICK), has(Items.STICK))
+						.save(output);
+
 				stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORITE_STAIRS, ModBlocks.FLUORITE_BLOCK);
 				stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORITE_SLAB, ModBlocks.FLUORITE_BLOCK);
 			}

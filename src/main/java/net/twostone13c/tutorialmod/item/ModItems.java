@@ -2,18 +2,25 @@ package net.twostone13c.tutorialmod.item;
 
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
-import net.minecraft.core.registries.*;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.*;
-import net.minecraft.world.item.*;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.twostone13c.tutorialmod.TutorialMod;
 import net.twostone13c.tutorialmod.datagen.ModFuelsDataProvider;
 import net.twostone13c.tutorialmod.food.ModFoods;
+import net.twostone13c.tutorialmod.item.custom.BedrockPickaxeItem;
 import net.twostone13c.tutorialmod.item.custom.ChiselItem;
 import org.jspecify.annotations.NonNull;
 
-import java.util.function.*;
+import java.util.function.Consumer;
+import java.util.function.Function;
 
 public class ModItems {
 	public static final Item FLUORITE = registerItem("fluorite", Item::new);
@@ -36,6 +43,9 @@ public class ModItems {
 	public static final Item OBSIDIAN_PICKAXE = registerItem("obsidian_pickaxe", properties -> new Item(properties
 			.pickaxe(ModToolMaterials.OBSIDIAN, 5.0f, -1.8f)));
 
+	public static final Item BEDROCK_PICKAXE = registerItem("bedrock_pickaxe", properties -> new BedrockPickaxeItem(properties
+			.pickaxe(ModToolMaterials.BEDROCK, 15.0f, -0.5f)));
+
 	public static final Item COMBUSTIBLE_SPORES = registerItem("combustible_spores", properties -> new Item(properties
 			.cookingFuel(ModFuelsDataProvider.COMBUSTIBLE_SPORES_BURN_TIME)
 			.stacksTo(16)));
@@ -53,6 +63,7 @@ public class ModItems {
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(
 				output -> {
 					output.accept(OBSIDIAN_PICKAXE);
+					output.accept(BEDROCK_PICKAXE);
 				}
 		);
 

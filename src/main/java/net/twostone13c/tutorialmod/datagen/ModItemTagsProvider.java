@@ -6,7 +6,8 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.twostone13c.tutorialmod.item.ModItems;
 import net.twostone13c.tutorialmod.tags.ModTags;
 import org.jspecify.annotations.NonNull;
@@ -29,8 +30,12 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
 		builder(ModTags.Items.OBSIDIAN_TOOL_MATERIALS)
 				.add(key(Items.OBSIDIAN));
 
+		builder(ModTags.Items.BEDROCK_TOOL_MATERIALS)
+				.add(key(Items.BEDROCK));
+
 		builder(ItemTags.PICKAXES)
-				.add(key(ModItems.OBSIDIAN_PICKAXE));
+				.add(key(ModItems.OBSIDIAN_PICKAXE))
+				.add(key(ModItems.BEDROCK_PICKAXE));
 	}
 
 	private ResourceKey<Item> key(Item item) {
