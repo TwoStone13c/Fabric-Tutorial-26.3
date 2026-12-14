@@ -26,8 +26,13 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
 		dropSelf(ModBlocks.FLUORITE_BLOCK);
 		dropSelf(ModBlocks.FLUORITE_STAIRS);
 		add(ModBlocks.FLUORITE_SLAB, this::createSlabItemTable);
+		dropSelf(ModBlocks.FLUORITE_FENCE);
+		dropSelf(ModBlocks.FLUORITE_FENCE_GATE);
+		dropSelf(ModBlocks.FLUORITE_WALL);
 		dropSelf(ModBlocks.FLUORITE_PRESSURE_PLATE);
 		dropSelf(ModBlocks.FLUORITE_BUTTON);
+		add(ModBlocks.FLUORITE_DOOR, this::createDoorTable);
+		dropSelf(ModBlocks.FLUORITE_TRAPDOOR);
 		dropSelf(ModBlocks.RAW_FLUORITE_BLOCK);
 		dropSelf(ModBlocks.FLUORITE_BRICKS);
 		dropSelf(ModBlocks.MAGIC_BLOCK);

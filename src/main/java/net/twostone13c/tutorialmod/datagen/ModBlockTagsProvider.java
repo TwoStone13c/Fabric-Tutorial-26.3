@@ -33,7 +33,12 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
 				.add(key(ModBlocks.FLUORITE_BRICKS))
 				.add(key(ModBlocks.MAGIC_BLOCK))
 				.add(key(ModBlocks.FLUORITE_STAIRS))
-				.add(key(ModBlocks.FLUORITE_SLAB));
+				.add(key(ModBlocks.FLUORITE_SLAB))
+				.add(key(ModBlocks.FLUORITE_FENCE))
+				.add(key(ModBlocks.FLUORITE_FENCE_GATE))
+				.add(key(ModBlocks.FLUORITE_WALL))
+				.add(key(ModBlocks.FLUORITE_DOOR))
+				.add(key(ModBlocks.FLUORITE_TRAPDOOR));
 
 		builder(BlockTags.NEEDS_IRON_TOOL)
 				.add(key(ModBlocks.FLUORITE_ORE))
@@ -61,6 +66,21 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
 
 		builder(BlockTags.BUTTONS)
 				.add(key(ModBlocks.FLUORITE_BUTTON));
+
+		builder(BlockTags.FENCES)
+				.add(key(ModBlocks.FLUORITE_FENCE));
+
+		builder(BlockTags.FENCE_GATES)
+				.add(key(ModBlocks.FLUORITE_FENCE_GATE));
+
+		builder(BlockTags.WALLS)
+				.add(key(ModBlocks.FLUORITE_WALL));
+
+		builder(BlockTags.DOORS)
+				.add(key(ModBlocks.FLUORITE_DOOR));
+
+		builder(BlockTags.TRAPDOORS)
+				.add(key(ModBlocks.FLUORITE_TRAPDOOR));
 	}
 
 	private ResourceKey<Block> key(Block block) {

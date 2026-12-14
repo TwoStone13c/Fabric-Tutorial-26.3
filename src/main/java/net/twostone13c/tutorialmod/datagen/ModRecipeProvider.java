@@ -119,6 +119,29 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 
 				stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORITE_STAIRS, ModBlocks.FLUORITE_BLOCK);
 				stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORITE_SLAB, ModBlocks.FLUORITE_BLOCK);
+
+				fenceBuilder(ModBlocks.FLUORITE_FENCE, Ingredient.of(ModItems.FLUORITE))
+						.unlockedBy(getHasName(ModItems.FLUORITE), has(ModItems.FLUORITE))
+						.unlockedBy(getHasName(Items.STICK), has(Items.STICK))
+						.group("fluorite")
+						.save(output);
+
+				fenceGateBuilder(ModBlocks.FLUORITE_FENCE_GATE, Ingredient.of(ModItems.FLUORITE))
+						.unlockedBy(getHasName(ModItems.FLUORITE), has(ModItems.FLUORITE))
+						.unlockedBy(getHasName(Items.STICK), has(Items.STICK))
+						.group("fluorite")
+						.save(output);
+
+				wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORITE_WALL, ModBlocks.FLUORITE_BLOCK);
+
+				doorBuilder(ModBlocks.FLUORITE_DOOR, Ingredient.of(ModItems.FLUORITE))
+						.unlockedBy(getHasName(ModItems.FLUORITE), has(ModItems.FLUORITE))
+						.group("fluorite")
+						.save(output);
+				trapdoorBuilder(ModBlocks.FLUORITE_TRAPDOOR, Ingredient.of(ModItems.FLUORITE))
+						.unlockedBy(getHasName(ModItems.FLUORITE), has(ModItems.FLUORITE))
+						.group("fluorite")
+						.save(output);
 			}
 		};
 	}

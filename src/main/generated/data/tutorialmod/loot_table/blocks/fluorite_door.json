@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "tutorialmod:fluorite_door",
+            "state": {
+              "half": "lower"
+            }
+          },
+          "name": "tutorialmod:fluorite_door"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}
