@@ -63,5 +63,7 @@ public class ModModelProvider extends FabricModelProvider {
 				false,
 				Map.of()
 		);
+		
+		itemModelGenerators.generateFlatItem(ModItems.FLUORITE_HORSE_ARMOR, ModelTemplates.FLAT_ITEM);
 	}
 }

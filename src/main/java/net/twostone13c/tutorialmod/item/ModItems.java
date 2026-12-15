@@ -73,8 +73,10 @@ public class ModItems {
 			properties -> new Item(properties.humanoidArmor(ModArmorMaterials.FLUORITE_ARMOR_MATERIAL, ArmorType.LEGGINGS)));
 	public static final Item FLUORITE_BOOTS = registerItem("fluorite_boots",
 			properties -> new Item(properties.humanoidArmor(ModArmorMaterials.FLUORITE_ARMOR_MATERIAL, ArmorType.BOOTS)));
-
-
+	
+	public static final Item FLUORITE_HORSE_ARMOR = registerItem("fluorite_horse_armor",
+			properties -> new Item(properties.horseArmor(ModArmorMaterials.FLUORITE_ARMOR_MATERIAL)));
+	
 	private static Item registerItem(String name, Function<Item.Properties, Item> function) {
 		return Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TutorialMod.MOD_ID, name),
 				function.apply(new Item.Properties().setId(
@@ -84,7 +86,7 @@ public class ModItems {
 	
 	public static void registerModItems() {
 		TutorialMod.LOGGER.info("Registering Mod Items for " + TutorialMod.MOD_ID);
-
+		
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(
 				output -> {
 					output.accept(OBSIDIAN_PICKAXE);

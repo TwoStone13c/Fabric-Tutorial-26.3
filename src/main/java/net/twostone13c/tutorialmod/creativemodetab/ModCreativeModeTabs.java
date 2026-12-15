@@ -31,6 +31,8 @@ public class ModCreativeModeTabs {
 						output.accept(ModItems.FLUORITE_CHESTPLATE);
 						output.accept(ModItems.FLUORITE_LEGGINGS);
 						output.accept(ModItems.FLUORITE_BOOTS);
+						
+						output.accept(ModItems.FLUORITE_HORSE_ARMOR);
 
 						output.accept(ModItems.RAW_FLUORITE);
 						output.accept(ModItems.CHISEL);
