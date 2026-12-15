@@ -55,6 +55,16 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
 		builder(ModTags.Blocks.INCORRECT_FOR_OBSIDIAN_TOOL)
 				.addOptionalTag(BlockTags.INCORRECT_FOR_DIAMOND_TOOL);
 
+		builder(ModTags.Blocks.INCORRECT_FOR_BEDROCK_TOOL)
+				.addOptionalTag(BlockTags.INCORRECT_FOR_DIAMOND_TOOL);
+
+		builder(ModTags.Blocks.NEEDS_FLUORITE_TOOL)
+				.add(key(ModBlocks.MAGIC_BLOCK))
+				.addTag(BlockTags.NEEDS_IRON_TOOL);
+
+		builder(ModTags.Blocks.INCORRECT_FOR_FLUORITE_TOOL)
+				.addOptionalTag(BlockTags.INCORRECT_FOR_DIAMOND_TOOL);
+
 		builder(BlockTags.STAIRS)
 				.add(key(ModBlocks.FLUORITE_STAIRS));
 

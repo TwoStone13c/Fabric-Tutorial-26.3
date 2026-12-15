@@ -33,9 +33,28 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
 		builder(ModTags.Items.BEDROCK_TOOL_MATERIALS)
 				.add(key(Items.BEDROCK));
 
+		builder(ModTags.Items.FLUORITE_REPAIR)
+				.add(key(ModItems.FLUORITE));
+
+		builder(ItemTags.SWORDS)
+				.add(key(ModItems.FLUORITE_SWORD));
+
 		builder(ItemTags.PICKAXES)
 				.add(key(ModItems.OBSIDIAN_PICKAXE))
-				.add(key(ModItems.BEDROCK_PICKAXE));
+				.add(key(ModItems.BEDROCK_PICKAXE))
+				.add(key(ModItems.FLUORITE_PICKAXE));
+
+		builder(ItemTags.SHOVELS)
+				.add(key(ModItems.FLUORITE_SHOVEL));
+
+		builder(ItemTags.AXES)
+				.add(key(ModItems.FLUORITE_AXE));
+
+		builder(ItemTags.HOES)
+				.add(key(ModItems.FLUORITE_HOE));
+
+		builder(ItemTags.SPEARS)
+				.add(key(ModItems.FLUORITE_SPEAR));
 	}
 
 	private ResourceKey<Item> key(Item item) {

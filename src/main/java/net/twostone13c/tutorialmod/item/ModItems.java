@@ -50,6 +50,21 @@ public class ModItems {
 			.cookingFuel(ModFuelsDataProvider.COMBUSTIBLE_SPORES_BURN_TIME)
 			.stacksTo(16)));
 
+	public static final Item FLUORITE_SWORD = registerItem("fluorite_sword",
+			properties -> new Item(properties.sword(ModToolMaterials.FLUORITE, 3, -2.4f)));
+	public static final Item FLUORITE_PICKAXE = registerItem("fluorite_pickaxe",
+			properties -> new Item(properties.pickaxe(ModToolMaterials.FLUORITE, 1, -2.8f)));
+	public static final Item FLUORITE_SHOVEL = registerItem("fluorite_shovel",
+			properties -> new Item(properties.shovel(ModToolMaterials.FLUORITE, 1.5f, 3.0f)));
+	public static final Item FLUORITE_AXE = registerItem("fluorite_axe",
+			properties -> new Item(properties.axe(ModToolMaterials.FLUORITE, 6f, -3.2f)));
+	public static final Item FLUORITE_HOE = registerItem("fluorite_hoe",
+			properties -> new Item(properties.shovel(ModToolMaterials.FLUORITE, 0f, -3.0f)));
+	public static final Item FLUORITE_SPEAR = registerItem("fluorite_spear",
+			properties -> new Item(properties.spear(ModToolMaterials.FLUORITE, 0.95F, 0.95F, 0.6F,
+					2.5F, 11.0F, 6.75F, 5.1F, 11.25F, 4.6F)));
+
+
 	private static Item registerItem(String name, Function<Item.Properties, Item> function) {
 		return Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TutorialMod.MOD_ID, name),
 				function.apply(new Item.Properties().setId(

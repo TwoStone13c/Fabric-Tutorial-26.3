@@ -8,6 +8,13 @@
   "item.tutorialmod.obsidian_pickaxe": "Obsidian Pickaxe",
   "item.tutorialmod.bedrock_pickaxe": "Bedrock Pickaxe",
 
+	"item.tutorialmod.fluorite_sword": "Fluorite Sword",
+	"item.tutorialmod.fluorite_pickaxe": "Fluorite Pickaxe",
+	"item.tutorialmod.fluorite_shovel": "Fluorite Shovel",
+	"item.tutorialmod.fluorite_axe": "Fluorite Axe",
+	"item.tutorialmod.fluorite_hoe": "Fluorite Hoe",
+	"item.tutorialmod.fluorite_spear": "Fluorite Spear",
+
 
   "block.tutorialmod.fluorite_block": "Fluorite Block",
   "block.tutorialmod.fluorite_stairs": "Fluorite Stairs",
