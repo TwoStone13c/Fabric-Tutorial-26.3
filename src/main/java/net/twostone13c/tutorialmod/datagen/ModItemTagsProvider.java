@@ -55,6 +55,19 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
 
 		builder(ItemTags.SPEARS)
 				.add(key(ModItems.FLUORITE_SPEAR));
+
+		builder(ItemTags.HEAD_ARMOR)
+				.add(key(ModItems.FLUORITE_HELMET));
+		
+		builder(ItemTags.CHEST_ARMOR)
+				.add(key(ModItems.FLUORITE_CHESTPLATE));
+		
+		builder(ItemTags.LEG_ARMOR)
+				.add(key(ModItems.FLUORITE_LEGGINGS));
+		
+		builder(ItemTags.FOOT_ARMOR)
+				.add(key(ModItems.FLUORITE_BOOTS));
+
 	}
 
 	private ResourceKey<Item> key(Item item) {

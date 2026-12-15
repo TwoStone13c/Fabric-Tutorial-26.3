@@ -8,6 +8,8 @@ import net.minecraft.client.data.models.model.ModelTemplates;
 import net.twostone13c.tutorialmod.block.ModBlocks;
 import net.twostone13c.tutorialmod.item.ModItems;
 
+import java.util.Map;
+
 public class ModModelProvider extends FabricModelProvider {
 	public ModModelProvider(FabricPackOutput output) {
 		super(output);
@@ -52,5 +54,14 @@ public class ModModelProvider extends FabricModelProvider {
 		itemModelGenerators.generateFlatItem(ModItems.FLUORITE_AXE, ModelTemplates.FLAT_HANDHELD_ITEM);
 		itemModelGenerators.generateFlatItem(ModItems.FLUORITE_HOE, ModelTemplates.FLAT_HANDHELD_ITEM);
 		itemModelGenerators.generateSpear(ModItems.FLUORITE_SPEAR);
+		
+		itemModelGenerators.generateTrimmableArmorSet(
+				ModItems.FLUORITE_HELMET,
+				ModItems.FLUORITE_CHESTPLATE,
+				ModItems.FLUORITE_LEGGINGS,
+				ModItems.FLUORITE_BOOTS,
+				false,
+				Map.of()
+		);
 	}
 }
