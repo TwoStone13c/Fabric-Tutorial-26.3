@@ -45,7 +45,7 @@ public class ChiselItem extends Item {
 	@Override
 	public @NonNull InteractionResult use(@NonNull Level level, @NonNull Player player, @NonNull InteractionHand hand) {
 		if (player.isCrouching())
-			player.getMainHandItem().remove(ModDataComponents.COORDIANTES);
+			player.getMainHandItem().remove(ModDataComponents.COORDINATES);
 		
 		return super.use(level, player, hand);
 	}
@@ -61,7 +61,7 @@ public class ChiselItem extends Item {
             assert context.getPlayer() != null;
             context.getItemInHand().hurtAndBreak(1, context.getPlayer(), context.getHand());
 			
-			context.getItemInHand().set(ModDataComponents.COORDIANTES, context.getClickedPos());
+			context.getItemInHand().set(ModDataComponents.COORDINATES, context.getClickedPos());
         }
 
         return InteractionResult.SUCCESS;
@@ -75,9 +75,9 @@ public class ChiselItem extends Item {
 		else
 			builder.accept(Component.translatable("tooltip.tutorialmod.chisel"));
 		
-		if (itemStack.has(ModDataComponents.COORDIANTES))
+		if (itemStack.has(ModDataComponents.COORDINATES))
 			builder.accept(Component.literal(
-					"Last Block chiseled at " + itemStack.get(ModDataComponents.COORDIANTES)));
+					"Last Block chiseled at " + itemStack.get(ModDataComponents.COORDINATES)));
 
 		super.appendHoverText(itemStack, context, display, builder, tooltipFlag);
 	}

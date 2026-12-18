@@ -10,7 +10,7 @@ import net.twostone13c.tutorialmod.TutorialMod;
 import java.util.function.UnaryOperator;
 
 public class ModDataComponents {
-	public static final DataComponentType<BlockPos> COORDIANTES = register("coordinates",
+	public static final DataComponentType<BlockPos> COORDINATES = register("coordinates",
 			blockPosBuilder -> blockPosBuilder
 					.persistent(BlockPos.CODEC)
 					.networkSynchronized(BlockPos.STREAM_CODEC));
