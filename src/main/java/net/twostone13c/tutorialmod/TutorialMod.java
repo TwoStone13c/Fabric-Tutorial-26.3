@@ -8,6 +8,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.twostone13c.tutorialmod.block.ModBlocks;
 import net.twostone13c.tutorialmod.creativemodetab.ModCreativeModeTabs;
+import net.twostone13c.tutorialmod.data.ModDataComponents;
 import net.twostone13c.tutorialmod.item.ModItems;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,6 +23,8 @@ public class TutorialMod implements ModInitializer {
 		
 		ModItems.registerModItems();
 		ModBlocks.registerModBlocks();
+		
+		ModDataComponents.registerDataComponents();
 
 		PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) -> {
 			boolean pickaxeThatCanBreakBedrock = player.getMainHandItem().is(ModItems.OBSIDIAN_PICKAXE) || player.getMainHandItem().is(ModItems.BEDROCK_PICKAXE);

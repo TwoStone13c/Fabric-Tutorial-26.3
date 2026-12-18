@@ -2,16 +2,23 @@ package net.twostone13c.tutorialmod.item.custom;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.item.*;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.twostone13c.tutorialmod.block.ModBlocks;
+import net.twostone13c.tutorialmod.data.ModDataComponents;
 import org.jspecify.annotations.NonNull;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.function.Consumer;
 
 public class ChiselItem extends Item {
@@ -34,8 +41,16 @@ public class ChiselItem extends Item {
     public ChiselItem(Properties properties) {
         super(properties);
     }
-
-    @Override
+	
+	@Override
+	public @NonNull InteractionResult use(@NonNull Level level, @NonNull Player player, @NonNull InteractionHand hand) {
+		if (player.isCrouching())
+			player.getMainHandItem().remove(ModDataComponents.COORDIANTES);
+		
+		return super.use(level, player, hand);
+	}
+	
+	@Override
     public @NonNull InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
         Block clickedBlock = level.getBlockState(context.getClickedPos()).getBlock();
@@ -45,6 +60,8 @@ public class ChiselItem extends Item {
 
             assert context.getPlayer() != null;
             context.getItemInHand().hurtAndBreak(1, context.getPlayer(), context.getHand());
+			
+			context.getItemInHand().set(ModDataComponents.COORDIANTES, context.getClickedPos());
         }
 
         return InteractionResult.SUCCESS;
@@ -57,6 +74,10 @@ public class ChiselItem extends Item {
 			builder.accept(Component.translatable("tooltip.tutorialmod.chisel.shift_down"));
 		else
 			builder.accept(Component.translatable("tooltip.tutorialmod.chisel"));
+		
+		if (itemStack.has(ModDataComponents.COORDIANTES))
+			builder.accept(Component.literal(
+					"Last Block chiseled at " + itemStack.get(ModDataComponents.COORDIANTES)));
 
 		super.appendHoverText(itemStack, context, display, builder, tooltipFlag);
 	}

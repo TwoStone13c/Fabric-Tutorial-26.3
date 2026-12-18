@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.twostone13c.tutorialmod.TutorialMod;
+import net.twostone13c.tutorialmod.block.custom.FluoriteLampBlock;
 import net.twostone13c.tutorialmod.block.custom.MagicBlock;
 import org.jspecify.annotations.NonNull;
 
@@ -97,6 +98,12 @@ public class ModBlocks {
 					.strength(2f)
 					.requiresCorrectToolForDrops()
 					.sound(SoundType.AMETHYST)), Component.translatable("tooltip.tutorialmod.magic_block"));
+	
+	public static final Block FLUORITE_LAMP = registerBlock("fluorite_lamp",
+			properties -> new FluoriteLampBlock(properties
+					.strength(3f)
+					.requiresCorrectToolForDrops()
+					.lightLevel(blockState -> blockState.getValue(FluoriteLampBlock.CLICKED) ? 15 : 0)));
 
 	private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> function, Component... tooltips) {
 		Block toRegister 

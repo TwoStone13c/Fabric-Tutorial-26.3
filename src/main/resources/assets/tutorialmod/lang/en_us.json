@@ -31,6 +31,9 @@
     "block.tutorialmod.fluorite_wall": "Fluorite Wall",
     "block.tutorialmod.fluorite_button": "Fluorite Button",
     "block.tutorialmod.fluorite_pressure_plate": "Fluorite Pressure Plate",
+
+	"block.tutorialmod.fluorite_lamp": "Fluorite Lamp",
+
     "block.tutorialmod.fluorite_door": "Fluorite Door",
     "block.tutorialmod.fluorite_trapdoor": "Fluorite Trapdoor",
     "block.tutorialmod.raw_fluorite_block": "Raw Fluorite Block",

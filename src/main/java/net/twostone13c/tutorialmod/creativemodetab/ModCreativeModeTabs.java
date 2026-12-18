@@ -57,13 +57,19 @@ public class ModCreativeModeTabs {
 						output.accept(ModBlocks.FLUORITE_PRESSURE_PLATE);
 						output.accept(ModBlocks.FLUORITE_DOOR);
 						output.accept(ModBlocks.FLUORITE_TRAPDOOR);
+						
 						output.accept(ModBlocks.RAW_FLUORITE_BLOCK);
+						
 						output.accept(ModBlocks.FLUORITE_ORE);
 						output.accept(ModBlocks.FLUORITE_DEEPSLATE_ORE);
 						output.accept(ModBlocks.FLUORITE_END_ORE);
 						output.accept(ModBlocks.FLUORITE_NETHER_ORE);
+						
 						output.accept(ModBlocks.FLUORITE_BRICKS);
+						
 						output.accept(ModBlocks.MAGIC_BLOCK);
+						
+						output.accept(ModBlocks.FLUORITE_LAMP);
 					})
 					.build());
 	
