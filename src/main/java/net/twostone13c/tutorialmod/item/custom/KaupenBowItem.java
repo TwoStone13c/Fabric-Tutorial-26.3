@@ -26,7 +26,7 @@ public class KaupenBowItem extends BowItem {
 	// Lower number = faster draw speed (vanilla is 20.0F ticks = 1 second)
 	public static final float DRAW_TICKS_FOR_MAX_POWER = 7.0F;
 	public static final float VELOCITY_MULTIPLIER = 5.0F; // Vanilla is 3.0F
-	public static final double BASE_DAMAGE = 30.0;         // Vanilla is 2.0
+	public static final double BASE_DAMAGE = 40.0;         // Vanilla is 2.0
 	
 	public static final int FULL_CHARGE_BONUS_KNOCKBACK = 2;
 	
