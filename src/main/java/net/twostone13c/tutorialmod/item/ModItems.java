@@ -18,6 +18,7 @@ import net.twostone13c.tutorialmod.datagen.ModFuelsDataProvider;
 import net.twostone13c.tutorialmod.food.ModFoods;
 import net.twostone13c.tutorialmod.item.custom.BedrockPickaxeItem;
 import net.twostone13c.tutorialmod.item.custom.ChiselItem;
+import net.twostone13c.tutorialmod.item.custom.KaupenBowItem;
 import org.jspecify.annotations.NonNull;
 
 import java.util.function.Consumer;
@@ -64,6 +65,9 @@ public class ModItems {
 	public static final Item FLUORITE_SPEAR = registerItem("fluorite_spear",
 			properties -> new Item(properties.spear(ModToolMaterials.FLUORITE, 0.95F, 0.95F, 0.6F,
 					2.5F, 11.0F, 6.75F, 5.1F, 11.25F, 4.6F)));
+	
+	public static final Item KAUPEN_BOW = registerItem("kaupen_bow",
+			properties -> new KaupenBowItem(properties.durability(750)));
 
 	public static final Item FLUORITE_HELMET = registerItem("fluorite_helmet",
 			properties -> new Item(properties.humanoidArmor(ModArmorMaterials.FLUORITE_ARMOR_MATERIAL, ArmorType.HELMET)));

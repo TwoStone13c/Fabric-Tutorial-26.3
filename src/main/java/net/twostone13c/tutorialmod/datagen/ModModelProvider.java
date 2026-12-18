@@ -6,21 +6,21 @@ import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
-import net.minecraft.client.data.models.model.ItemModelUtils;
-import net.minecraft.client.data.models.model.ModelTemplates;
-import net.minecraft.client.data.models.model.TextureMapping;
-import net.minecraft.client.data.models.model.TexturedModel;
+import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.renderer.block.dispatch.Variant;
 import net.minecraft.client.renderer.item.ClientItem;
 import net.minecraft.client.renderer.item.ConditionalItemModel;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.properties.conditional.HasComponent;
+import net.minecraft.client.renderer.item.properties.numeric.UseDuration;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.random.WeightedList;
+import net.minecraft.world.item.Item;
 import net.twostone13c.tutorialmod.block.ModBlocks;
 import net.twostone13c.tutorialmod.block.custom.FluoriteLampBlock;
 import net.twostone13c.tutorialmod.data.ModDataComponents;
 import net.twostone13c.tutorialmod.item.ModItems;
+import net.twostone13c.tutorialmod.item.custom.KaupenBowItem;
 
 import java.util.Map;
 import java.util.Optional;
@@ -94,5 +94,30 @@ public class ModModelProvider extends FabricModelProvider {
 		itemModelGenerators.itemModelOutput.accept(ModItems.CHISEL,
 				new ClientItem(new ConditionalItemModel.Unbaked(Optional.empty(), new HasComponent(ModDataComponents.COORDINATES, false),
 						unbakedUsedChisel, unbakedChisel), new ClientItem.Properties(false, false, 1f)).model());
+		
+		itemModelGenerators.createFlatItemModel(ModItems.KAUPEN_BOW, ModelTemplates.BOW);
+		generateBow(itemModelGenerators ,ModItems.KAUPEN_BOW, KaupenBowItem.DRAW_TICKS_FOR_MAX_POWER);
+	}
+	
+	private void generateBow(ItemModelGenerators generators, Item item, float drawTicks) {
+		ItemModel.Unbaked base = ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(item));
+		ItemModel.Unbaked pulling0 = ItemModelUtils.plainModel(generators.createFlatItemModel(item, "_pulling_0", ModelTemplates.BOW));
+		ItemModel.Unbaked pulling1 = ItemModelUtils.plainModel(generators.createFlatItemModel(item, "_pulling_1", ModelTemplates.BOW));
+		ItemModel.Unbaked pulling2 = ItemModelUtils.plainModel(generators.createFlatItemModel(item, "_pulling_2", ModelTemplates.BOW));
+		
+		generators.itemModelOutput.accept(
+				item,
+				ItemModelUtils.conditional(
+						ItemModelUtils.isUsingItem(),
+						ItemModelUtils.rangeSelect(
+								new UseDuration(false),
+								1.0F / drawTicks, // Matches your custom DRAW_TICKS_FOR_MAX_POWER
+								pulling0,
+								ItemModelUtils.override(pulling1, 0.65F),
+								ItemModelUtils.override(pulling2, 0.9F)
+						),
+						base
+				)
+		);
 	}
 }

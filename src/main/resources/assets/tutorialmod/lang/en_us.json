@@ -15,6 +15,8 @@
 	"item.tutorialmod.fluorite_hoe": "Fluorite Hoe",
 	"item.tutorialmod.fluorite_spear": "Fluorite Spear",
 
+	"item.tutorialmod.kaupen_bow": "Kaupen Bow",
+
 	"item.tutorialmod.fluorite_helmet": "Fluorite Helmet",
 	"item.tutorialmod.fluorite_chestplate": "Fluorite Chestplate",
 	"item.tutorialmod.fluorite_leggings": "Fluorite Leggings",
@@ -50,5 +52,8 @@
     "tooltip.tutorialmod.chisel": "Press §eShift§r for more Information!",
     "tooltip.tutorialmod.chisel.shift_down": "Chisels Blocks into other Blocks",
     "tooltip.tutorialmod.strawberry": "This is delicious!",
-    "tooltip.tutorialmod.magic_block": "This Block seems quite §2§n§oMAGICAL§r"
+    "tooltip.tutorialmod.magic_block": "This Block seems quite §2§n§oMAGICAL§r",
+	"tooltip.tutorialmod.kaupen_bow.line1": "Full-draw shots unleash a railgun burst!",
+	"tooltip.tutorialmod.kaupen_bow.line2": "Applies Glowing & Slowness on full charge.",
+	"sounds.tutorialmod.kaupen_bow_full_charge": "Kaupen Bow fires"
 }

@@ -67,6 +67,9 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
 		
 		builder(ItemTags.FOOT_ARMOR)
 				.add(key(ModItems.FLUORITE_BOOTS));
+		
+		builder(ItemTags.BOW_ENCHANTABLE)
+				.add(key(ModItems.KAUPEN_BOW));
 
 	}
 

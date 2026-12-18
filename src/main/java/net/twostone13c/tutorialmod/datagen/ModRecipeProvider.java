@@ -244,6 +244,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.group("fluorite")
 						.save(output);
 				
+				
 			}
 		};
 	}
