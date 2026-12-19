@@ -74,6 +74,7 @@ public class SculkbeamStaffItem extends Item {
 		AABB searchBox = player.getBoundingBox().expandTowards(direction.scale(maxDistance)).inflate(1.5);
 		for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, searchBox, e -> e != player)) {
 			if (target.getBoundingBox().inflate(0.8).clip(start, end).isPresent()) {
+				target.igniteForTicks(20);
 				target.hurtServer(level, level.damageSources().sonicBoom(player), 1000.0F);
 				target.push(direction.x * 0.5, 0.3, direction.z * 0.5);
 			}
