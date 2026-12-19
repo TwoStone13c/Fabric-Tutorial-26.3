@@ -48,8 +48,11 @@ public class TutorialMod implements ModInitializer {
 		ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, baseDamageTaken, damageTaken, blocked) -> {
 			if (!blocked && source.getDirectEntity() instanceof AbstractArrow arrow && arrow.isCritArrow()) {
 				if (arrow.getWeaponItem() != null && arrow.getWeaponItem().getItem() instanceof KaupenBowItem) {
-					entity.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
-					entity.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1));
+					entity.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60000, 0));
+					entity.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60000, 255));
+					entity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60000, 255));
+					entity.addEffect(new MobEffectInstance(MobEffects.POISON, 60000, 255));
+					entity.addEffect(new MobEffectInstance(MobEffects.INSTANT_DAMAGE, 60000, 255));
 				}
 			}
 		});

@@ -48,7 +48,7 @@ public class SculkbeamStaffItem extends Item {
 		
 		Vec3 start = player.getEyePosition();
 		Vec3 direction = player.getLookAngle().normalize();
-		double maxDistance = 150.0;
+		double maxDistance = 1500.0;
 		
 		// Spawn sonic boom particles along the beam path
 		for (int i = 1; i <= (int) maxDistance; i++) {
@@ -74,7 +74,7 @@ public class SculkbeamStaffItem extends Item {
 		AABB searchBox = player.getBoundingBox().expandTowards(direction.scale(maxDistance)).inflate(1.5);
 		for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, searchBox, e -> e != player)) {
 			if (target.getBoundingBox().inflate(0.8).clip(start, end).isPresent()) {
-				target.hurtServer(level, level.damageSources().sonicBoom(player), 400.0F);
+				target.hurtServer(level, level.damageSources().sonicBoom(player), 1000.0F);
 				target.push(direction.x * 0.5, 0.3, direction.z * 0.5);
 			}
 		}
