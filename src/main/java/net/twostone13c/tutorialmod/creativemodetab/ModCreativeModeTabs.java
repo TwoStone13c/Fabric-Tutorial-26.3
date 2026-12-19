@@ -28,6 +28,7 @@ public class ModCreativeModeTabs {
 						output.accept(ModItems.FLUORITE_SPEAR);
 						
 						output.accept(ModItems.KAUPEN_BOW);
+						output.accept(ModItems.SCULKBEAM_STAFF);
 
 						output.accept(ModItems.FLUORITE_HELMET);
 						output.accept(ModItems.FLUORITE_CHESTPLATE);

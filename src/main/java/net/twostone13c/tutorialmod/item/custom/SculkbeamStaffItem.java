@@ -1,0 +1,85 @@
+package net.twostone13c.tutorialmod.item.custom;
+
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+public class SculkbeamStaffItem extends Item {
+	public SculkbeamStaffItem(Properties properties) {
+		super(properties);
+	}
+	
+	// Triggers when right-clicking in the air
+	@Override
+	public InteractionResult use(Level level, Player player, InteractionHand hand) {
+		if (level instanceof ServerLevel serverLevel) {
+			fireSonicBeam(serverLevel, player, hand);
+		}
+		return InteractionResult.SUCCESS;
+	}
+	
+	// Triggers when right-clicking a block
+	@Override
+	public InteractionResult useOn(UseOnContext context) {
+		Level level = context.getLevel();
+		Player player = context.getPlayer();
+		
+		if (level instanceof ServerLevel serverLevel && player != null) {
+			fireSonicBeam(serverLevel, player, context.getHand());
+		}
+		return InteractionResult.SUCCESS;
+	}
+	
+	public static void fireSonicBeam(ServerLevel level, Player player, InteractionHand hand) {
+		// Cooldown check (40 ticks = 2 seconds)
+		if (player.getCooldowns().isOnCooldown(player.getItemInHand(hand))) {
+			return;
+		}
+		
+		Vec3 start = player.getEyePosition();
+		Vec3 direction = player.getLookAngle().normalize();
+		double maxDistance = 150.0;
+		
+		// Spawn sonic boom particles along the beam path
+		for (int i = 1; i <= (int) maxDistance; i++) {
+			Vec3 pos = start.add(direction.scale(i));
+			level.sendParticles(
+					ParticleTypes.SONIC_BOOM,
+					pos.x, pos.y, pos.z,
+					1, 0.0, 0.0, 0.0, 0.0
+			);
+		}
+		
+		// Play the Warden sonic boom sound
+		level.playSound(
+				null,
+				player.getX(), player.getY(), player.getZ(),
+				SoundEvents.WARDEN_SONIC_BOOM,
+				SoundSource.PLAYERS,
+				3.0F, 1.0F
+		);
+		
+		// Find and damage entities along the beam
+		Vec3 end = start.add(direction.scale(maxDistance));
+		AABB searchBox = player.getBoundingBox().expandTowards(direction.scale(maxDistance)).inflate(1.5);
+		for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, searchBox, e -> e != player)) {
+			if (target.getBoundingBox().inflate(0.8).clip(start, end).isPresent()) {
+				target.hurtServer(level, level.damageSources().sonicBoom(player), 400.0F);
+				target.push(direction.x * 0.5, 0.3, direction.z * 0.5);
+			}
+		}
+		
+		// Apply cooldown to the staff in whichever hand was used
+		player.getCooldowns().addCooldown(player.getItemInHand(hand), 10);
+	}
+}

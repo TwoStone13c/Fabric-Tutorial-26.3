@@ -97,6 +97,7 @@ public class ModModelProvider extends FabricModelProvider {
 		
 		itemModelGenerators.createFlatItemModel(ModItems.KAUPEN_BOW, ModelTemplates.BOW);
 		generateBow(itemModelGenerators ,ModItems.KAUPEN_BOW, KaupenBowItem.DRAW_TICKS_FOR_MAX_POWER);
+		itemModelGenerators.declareCustomModelItem(ModItems.SCULKBEAM_STAFF);
 	}
 	
 	private void generateBow(ItemModelGenerators generators, Item item, float drawTicks) {

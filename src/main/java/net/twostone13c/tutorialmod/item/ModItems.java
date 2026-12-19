@@ -19,6 +19,7 @@ import net.twostone13c.tutorialmod.food.ModFoods;
 import net.twostone13c.tutorialmod.item.custom.BedrockPickaxeItem;
 import net.twostone13c.tutorialmod.item.custom.ChiselItem;
 import net.twostone13c.tutorialmod.item.custom.KaupenBowItem;
+import net.twostone13c.tutorialmod.item.custom.SculkbeamStaffItem;
 import org.jspecify.annotations.NonNull;
 
 import java.util.function.Consumer;
@@ -68,7 +69,10 @@ public class ModItems {
 	
 	public static final Item KAUPEN_BOW = registerItem("kaupen_bow",
 			properties -> new KaupenBowItem(properties.durability(750)));
-
+	
+	public static final Item SCULKBEAM_STAFF = registerItem("sculkbeam_staff",
+			properties -> new SculkbeamStaffItem(properties.stacksTo(1)));
+	
 	public static final Item FLUORITE_HELMET = registerItem("fluorite_helmet",
 			properties -> new Item(properties.humanoidArmor(ModArmorMaterials.FLUORITE_ARMOR_MATERIAL, ArmorType.HELMET)));
 	public static final Item FLUORITE_CHESTPLATE = registerItem("fluorite_chestplate",
