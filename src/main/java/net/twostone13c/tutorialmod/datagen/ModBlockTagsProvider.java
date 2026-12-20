@@ -38,7 +38,8 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
 				.add(key(ModBlocks.FLUORITE_FENCE_GATE))
 				.add(key(ModBlocks.FLUORITE_WALL))
 				.add(key(ModBlocks.FLUORITE_DOOR))
-				.add(key(ModBlocks.FLUORITE_TRAPDOOR));
+				.add(key(ModBlocks.FLUORITE_TRAPDOOR))
+				.add(key(ModBlocks.PEDESTAL_BLOCK));
 
 		builder(BlockTags.NEEDS_IRON_TOOL)
 				.add(key(ModBlocks.FLUORITE_ORE))

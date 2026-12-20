@@ -37,6 +37,7 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
 		dropSelf(ModBlocks.FLUORITE_BRICKS);
 		dropSelf(ModBlocks.MAGIC_BLOCK);
 		dropSelf(ModBlocks.FLUORITE_LAMP);
+		dropSelf(ModBlocks.PEDESTAL_BLOCK);
 
 		add(ModBlocks.FLUORITE_ORE, createOreDrop(ModBlocks.FLUORITE_ORE, ModItems.RAW_FLUORITE));
 		add(ModBlocks.FLUORITE_DEEPSLATE_ORE, createOreDrop(ModBlocks.FLUORITE_DEEPSLATE_ORE, ModItems.RAW_FLUORITE));

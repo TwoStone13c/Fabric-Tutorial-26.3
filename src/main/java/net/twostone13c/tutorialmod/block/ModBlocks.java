@@ -22,6 +22,7 @@ import net.minecraft.world.level.material.PushReaction;
 import net.twostone13c.tutorialmod.TutorialMod;
 import net.twostone13c.tutorialmod.block.custom.FluoriteLampBlock;
 import net.twostone13c.tutorialmod.block.custom.MagicBlock;
+import net.twostone13c.tutorialmod.block.custom.PedestalBlock;
 import org.jspecify.annotations.NonNull;
 
 import java.util.function.Consumer;
@@ -104,7 +105,10 @@ public class ModBlocks {
 					.strength(3f)
 					.requiresCorrectToolForDrops()
 					.lightLevel(blockState -> blockState.getValue(FluoriteLampBlock.CLICKED) ? 15 : 0)));
-
+	
+	public static final Block PEDESTAL_BLOCK = registerBlock("pedestal",
+			properties -> new PedestalBlock(properties.strength(3f).requiresCorrectToolForDrops()));
+	
 	private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> function, Component... tooltips) {
 		Block toRegister 
 				= function.apply(BlockBehaviour.Properties.of().setId(
