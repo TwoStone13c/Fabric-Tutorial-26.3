@@ -7,12 +7,15 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
@@ -34,6 +37,13 @@ public class KaupenBowItem extends BowItem {
 		super(properties);
 	}
 	
+	// Allow drawing the bow even when you have 0 arrows in your inventory
+	@Override
+	public @NonNull InteractionResult use(@NonNull Level level, @NonNull Player player, @NonNull InteractionHand hand) {
+		player.startUsingItem(hand);
+		return InteractionResult.CONSUME;
+	}
+	
 	@Override
 	public boolean releaseUsing(@NonNull ItemStack stack, @NonNull Level level, @NonNull LivingEntity entity, int timeLeft) {
 		if (!(entity instanceof Player player)) {
@@ -41,9 +51,11 @@ public class KaupenBowItem extends BowItem {
 		}
 		
 		ItemStack projectileStack = player.getProjectile(stack);
-		if (projectileStack.isEmpty()) {
-			return false;
-		}
+		// If no arrow is found in inventory, default to a normal arrow; otherwise copy it so it's never consumed
+		ItemStack arrowToShoot = projectileStack.isEmpty()
+				? new ItemStack(Items.ARROW)
+				: projectileStack.copy();
+		arrowToShoot.setCount(1);
 		
 		int useDuration = this.getUseDuration(stack, entity) - timeLeft;
 		float power = getCustomPowerForTime(useDuration);
@@ -51,8 +63,8 @@ public class KaupenBowItem extends BowItem {
 			return false;
 		}
 		
-		List<ItemStack> projectiles = draw(stack, projectileStack, player);
-		if (level instanceof ServerLevel serverLevel && !projectiles.isEmpty()) {
+		List<ItemStack> projectiles = List.of(arrowToShoot);
+		if (level instanceof ServerLevel serverLevel) {
 			this.shoot(
 					serverLevel,
 					player,
@@ -60,7 +72,7 @@ public class KaupenBowItem extends BowItem {
 					stack,
 					projectiles,
 					power * VELOCITY_MULTIPLIER,
-					1.0F,
+					0.0F,
 					power >= 1.0F,
 					null
 			);
@@ -98,6 +110,8 @@ public class KaupenBowItem extends BowItem {
 	) {
 		if (projectile instanceof AbstractArrow arrow) {
 			arrow.setBaseDamage(BASE_DAMAGE);
+			arrow.setNoGravity(true);
+			arrow.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
 		}
 		
 		super.shootProjectile(shooter, projectile, index, velocity, inaccuracy, angle, target);
