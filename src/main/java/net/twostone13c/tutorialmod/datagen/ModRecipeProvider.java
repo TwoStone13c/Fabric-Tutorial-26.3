@@ -244,7 +244,25 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.group("fluorite")
 						.save(output);
 				
+				shaped(RecipeCategory.COMBAT, ModItems.KAUPEN_BOW)
+						.pattern("F")
+						.pattern("B")
+						.pattern("F")
+						.define('F', ModItems.FLUORITE)
+						.define('B', Items.BOW)
+						.unlockedBy(getHasName(ModItems.FLUORITE), has(ModItems.FLUORITE))
+						.unlockedBy(getHasName(Items.BOW), has(Items.BOW))
+						.save(output);
 				
+				shaped(RecipeCategory.COMBAT, ModItems.SCULKBEAM_STAFF)
+						.pattern(" E ")
+						.pattern("ESE")
+						.pattern(" S ")
+						.define('E', Items.ECHO_SHARD)
+						.define('S', Items.STICK)
+						.unlockedBy(getHasName(Items.ECHO_SHARD), has(Items.ECHO_SHARD))
+						.unlockedBy(getHasName(Items.STICK), has(Items.STICK))
+						.save(output);
 			}
 		};
 	}
