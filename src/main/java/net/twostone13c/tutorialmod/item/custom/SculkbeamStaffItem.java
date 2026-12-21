@@ -13,6 +13,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.NonNull;
 
 public class SculkbeamStaffItem extends Item {
 	public SculkbeamStaffItem(Properties properties) {
@@ -21,7 +22,7 @@ public class SculkbeamStaffItem extends Item {
 	
 	// Triggers when right-clicking in the air
 	@Override
-	public InteractionResult use(Level level, Player player, InteractionHand hand) {
+	public @NonNull InteractionResult use(@NonNull Level level, @NonNull Player player, @NonNull InteractionHand hand) {
 		if (level instanceof ServerLevel serverLevel) {
 			fireSonicBeam(serverLevel, player, hand);
 		}
@@ -30,7 +31,7 @@ public class SculkbeamStaffItem extends Item {
 	
 	// Triggers when right-clicking a block
 	@Override
-	public InteractionResult useOn(UseOnContext context) {
+	public @NonNull InteractionResult useOn(UseOnContext context) {
 		Level level = context.getLevel();
 		Player player = context.getPlayer();
 		
@@ -48,7 +49,7 @@ public class SculkbeamStaffItem extends Item {
 		
 		Vec3 start = player.getEyePosition();
 		Vec3 direction = player.getLookAngle().normalize();
-		double maxDistance = 1500.0;
+		double maxDistance = 1000000.0;
 		
 		// Spawn sonic boom particles along the beam path
 		for (int i = 1; i <= (int) maxDistance; i++) {
@@ -75,12 +76,12 @@ public class SculkbeamStaffItem extends Item {
 		for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, searchBox, e -> e != player)) {
 			if (target.getBoundingBox().inflate(0.8).clip(start, end).isPresent()) {
 				target.igniteForTicks(20);
-				target.hurtServer(level, level.damageSources().sonicBoom(player), 1000.0F);
+				target.hurtServer(level, level.damageSources().sonicBoom(player), 1000000.0F);
 				target.push(direction.x * 0.5, 0.3, direction.z * 0.5);
 			}
 		}
 		
 		// Apply cooldown to the staff in whichever hand was used
-		player.getCooldowns().addCooldown(player.getItemInHand(hand), 10);
+		player.getCooldowns().addCooldown(player.getItemInHand(hand), 0);
 	}
 }
