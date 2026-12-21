@@ -31,6 +31,9 @@ public class KaupenBowItem extends BowItem {
 	public static final float VELOCITY_MULTIPLIER = 5.0F; // Vanilla is 3.0F
 	public static final double BASE_DAMAGE =500000.0;         // Vanilla is 2.0
 	
+	public static final int FIRE_SECONDS = 60;
+	public static final float BONUS_FIRE_DAMAGE = 1000.0F;
+	
 	public static final int FULL_CHARGE_BONUS_KNOCKBACK = 2;
 	
 	public KaupenBowItem(Properties properties) {
@@ -112,6 +115,7 @@ public class KaupenBowItem extends BowItem {
 			arrow.setBaseDamage(BASE_DAMAGE);
 			arrow.setNoGravity(true);
 			arrow.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
+			arrow.igniteForSeconds(FIRE_SECONDS);
 		}
 		
 		super.shootProjectile(shooter, projectile, index, velocity, inaccuracy, angle, target);
