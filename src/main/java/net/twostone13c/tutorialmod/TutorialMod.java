@@ -52,7 +52,7 @@ public class TutorialMod implements ModInitializer {
 					entity.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60000, 255));
 					entity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60000, 255));
 					entity.addEffect(new MobEffectInstance(MobEffects.POISON, 60000, 255));
-					entity.addEffect(new MobEffectInstance(MobEffects.INSTANT_DAMAGE, 60000, 255));
+					entity.addEffect(new MobEffectInstance(MobEffects.WITHER, 60000, 255));
 				}
 			}
 		});

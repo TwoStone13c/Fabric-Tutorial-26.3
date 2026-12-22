@@ -56,6 +56,7 @@
     "tooltip.tutorialmod.strawberry": "This is delicious!",
     "tooltip.tutorialmod.magic_block": "This Block seems quite §2§n§oMAGICAL§r",
 	"tooltip.tutorialmod.kaupen_bow.line1": "Full-draw shots unleash a railgun burst!",
-	"tooltip.tutorialmod.kaupen_bow.line2": "Applies Glowing & Slowness on full charge.",
-	"sounds.tutorialmod.kaupen_bow_full_charge": "Kaupen Bow fires"
+	"tooltip.tutorialmod.kaupen_bow.line2": "Applies Glowing, Slowness, Weakness, Poison & Wither on full charge.",
+	"sounds.tutorialmod.kaupen_bow_full_charge": "Kaupen Bow fires",
+	"tooltip.tutorialmod.sculkbeam_staff": "Overpowered Weapon that shoots Sonic Booms and gives you multiple positive effects"
 }

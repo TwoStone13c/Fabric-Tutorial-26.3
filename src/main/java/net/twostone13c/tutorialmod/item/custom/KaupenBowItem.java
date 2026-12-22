@@ -9,6 +9,10 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
@@ -137,6 +141,21 @@ public class KaupenBowItem extends BowItem {
 					0.15
 			);
 		}
+	}
+	
+	@Override
+	public void inventoryTick(@NonNull ItemStack itemStack, @NonNull ServerLevel level, @NonNull Entity owner, @org.jspecify.annotations.Nullable EquipmentSlot slot) {
+		if (owner instanceof Player player) {
+			player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 40, 255, false, false, true));
+			player.addEffect(new MobEffectInstance(MobEffects.SATURATION, 40, 255, false, false, true));
+			player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 40, 255, false, false, true));
+			player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 255, false, false, true));
+			player.addEffect(new MobEffectInstance(MobEffects.CONDUIT_POWER, 40, 255, false, false, true));
+			player.addEffect(new MobEffectInstance(MobEffects.LUCK, 40, 255, false, false, true));
+			player.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 40, 255, false, false, true));
+		}
+		
+		super.inventoryTick(itemStack, level, owner, slot);
 	}
 	
 	@Override
