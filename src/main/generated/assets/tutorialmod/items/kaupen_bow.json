@@ -27,8 +27,7 @@
         "type": "minecraft:model",
         "model": "tutorialmod:item/kaupen_bow_pulling_0"
       },
-      "property": "minecraft:use_duration",
-      "scale": 0.14285715
+      "property": "minecraft:use_duration"
     },
     "property": "minecraft:using_item"
   }
