@@ -15,6 +15,7 @@ import net.twostone13c.tutorialmod.creativemodetab.ModCreativeModeTabs;
 import net.twostone13c.tutorialmod.data.ModDataComponents;
 import net.twostone13c.tutorialmod.item.ModItems;
 import net.twostone13c.tutorialmod.item.custom.KaupenBowItem;
+import net.twostone13c.tutorialmod.stat.ModStats;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -28,6 +29,8 @@ public class TutorialMod implements ModInitializer {
 		
 		ModItems.registerModItems();
 		ModBlocks.registerModBlocks();
+		
+		ModStats.registerStats();
 		
 		ModDataComponents.registerDataComponents();
 

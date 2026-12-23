@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.twostone13c.tutorialmod.block.ModBlocks;
 import net.twostone13c.tutorialmod.data.ModDataComponents;
+import net.twostone13c.tutorialmod.stat.ModStats;
 import org.jspecify.annotations.NonNull;
 
 import java.util.HashMap;
@@ -62,6 +63,8 @@ public class ChiselItem extends Item {
             context.getItemInHand().hurtAndBreak(1, context.getPlayer(), context.getHand());
 			
 			context.getItemInHand().set(ModDataComponents.COORDINATES, context.getClickedPos());
+			
+			context.getPlayer().awardStat(ModStats.CHISEL_USED_STAT, 1);
         }
 
         return InteractionResult.SUCCESS;

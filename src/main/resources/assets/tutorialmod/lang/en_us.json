@@ -58,6 +58,8 @@
 	"painting.tutorialmod.saw_them.title": "Saw Them",
 	"painting.tutorialmod.saw_them.author": "NanoAttack",
 
+	"stat.tutorialmod.chisel_used": "Blocks Chiseled",
+
     "tooltip.tutorialmod.chisel": "Press §eShift§r for more Information!",
     "tooltip.tutorialmod.chisel.shift_down": "Chisels Blocks into other Blocks",
     "tooltip.tutorialmod.strawberry": "This is delicious!",
