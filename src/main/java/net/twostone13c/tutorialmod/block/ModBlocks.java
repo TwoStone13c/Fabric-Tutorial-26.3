@@ -13,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -31,20 +32,20 @@ import java.util.function.Function;
 public class ModBlocks {
 	public static final Block FLUORITE_BLOCK = registerBlock("fluorite_block",
 			properties -> new Block(properties.strength(4f)
-					.requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
+					.requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK)));
 	public static final Block FLUORITE_STAIRS = registerBlock("fluorite_stairs",
 			properties -> new StairBlock(ModBlocks.FLUORITE_BLOCK.defaultBlockState() ,properties.strength(4f)
-					.requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
+					.requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK)));
 	public static final Block FLUORITE_SLAB = registerBlock("fluorite_slab",
 			properties -> new SlabBlock(properties.strength(4f)
-					.requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
+					.requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK)));
 
 	public static final Block FLUORITE_BUTTON = registerBlock("fluorite_button",
 			properties -> new ButtonBlock(BlockSetType.IRON, 20, properties.strength(4f)
-					.sound(SoundType.AMETHYST).noCollision()));
+					.sound(BlockSoundSets.AMETHYST_BLOCK).noCollision()));
 	public static final Block FLUORITE_PRESSURE_PLATE = registerBlock("fluorite_pressure_plate",
 			properties -> new PressurePlateBlock(BlockSetType.IRON, properties
-					.sound(SoundType.AMETHYST)
+					.sound(BlockSoundSets.AMETHYST_BLOCK)
 					.mapColor(MapColor.COLOR_BLUE)
 					.forceSolidOn()
 					.instrument(NoteBlockInstrument.BASS)
@@ -62,13 +63,13 @@ public class ModBlocks {
 
 	public static final Block FLUORITE_FENCE = registerBlock("fluorite_fence",
 			properties -> new FenceBlock(properties.strength(4f)
-					.requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
+					.requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK)));
 	public static final Block FLUORITE_FENCE_GATE = registerBlock("fluorite_fence_gate",
 			properties -> new FenceGateBlock(WoodType.ACACIA ,properties.strength(4f)
-					.requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
+					.requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK)));
 	public static final Block FLUORITE_WALL = registerBlock("fluorite_wall",
 			properties -> new WallBlock(properties.strength(4f)
-					.requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
+					.requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK)));
 
 	public static final Block RAW_FLUORITE_BLOCK = registerBlock("raw_fluorite_block",
 			properties -> new Block(properties.strength(3f)
@@ -76,14 +77,14 @@ public class ModBlocks {
 
 	public static final Block FLUORITE_ORE = registerBlock("fluorite_ore",
 			properties -> new DropExperienceBlock(UniformInt.of(2, 5),
-					properties.strength(3f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+					properties.strength(3f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 	public static final Block FLUORITE_DEEPSLATE_ORE = registerBlock("fluorite_deepslate_ore",
 			properties -> new DropExperienceBlock(UniformInt.of(3, 6),
-					properties.strength(4f).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
+					properties.strength(4f).requiresCorrectToolForDrops().sound(BlockSoundSets.DEEPSLATE)));
 
 	public static final Block FLUORITE_NETHER_ORE = registerBlock("fluorite_nether_ore",
 			properties -> new DropExperienceBlock(UniformInt.of(5, 10),
-					properties.strength(3f).requiresCorrectToolForDrops().sound(SoundType.NETHER_GOLD_ORE)));
+					properties.strength(3f).requiresCorrectToolForDrops().sound(BlockSoundSets.NETHER_GOLD_ORE)));
 	public static final Block FLUORITE_END_ORE = registerBlock("fluorite_end_ore",
 			properties -> new DropExperienceBlock(UniformInt.of(10, 15),
 					properties.strength(6f).requiresCorrectToolForDrops()));
@@ -92,13 +93,13 @@ public class ModBlocks {
 			properties -> new Block(properties
 					.strength(4, 6)
 					.requiresCorrectToolForDrops()
-					.sound(SoundType.DEEPSLATE_BRICKS)));
+					.sound(BlockSoundSets.DEEPSLATE_BRICKS)));
 
 	public static final Block MAGIC_BLOCK = registerBlock("magic_block",
 			properties -> new MagicBlock(properties
 					.strength(2f)
 					.requiresCorrectToolForDrops()
-					.sound(SoundType.AMETHYST)), Component.translatable("tooltip.tutorialmod.magic_block"));
+					.sound(BlockSoundSets.AMETHYST_BLOCK)), Component.translatable("tooltip.tutorialmod.magic_block"));
 	
 	public static final Block FLUORITE_LAMP = registerBlock("fluorite_lamp",
 			properties -> new FluoriteLampBlock(properties
