@@ -1,0 +1,34 @@
+package net.twostone13c.tutorialmod.datagen;
+
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.PaintingVariantTags;
+import net.minecraft.tags.TagEntry;
+import net.minecraft.world.entity.decoration.painting.PaintingVariant;
+import org.jspecify.annotations.NonNull;
+
+import java.util.concurrent.CompletableFuture;
+
+public class ModPaintingTagsProvider extends FabricTagsProvider<PaintingVariant> {
+	/**
+	 * Constructs a new {@link FabricTagsProvider} with the default computed path.
+	 *
+	 * <p>Common implementations of this class are provided.
+	 *
+	 * @param output               the {@link FabricPackOutput} instance
+	 * @param registryLookupFuture the backing registry for the tag type
+	 */
+	public ModPaintingTagsProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
+		super(output, Registries.PAINTING_VARIANT, registryLookupFuture);
+	}
+	
+	@Override
+	protected void addTags(HolderLookup.@NonNull Provider registries) {
+		getOrCreateRawBuilder(PaintingVariantTags.PLACEABLE)
+				.add(TagEntry.element(ModPaintings.SAW_THEM_KEY.identifier()))
+				.add(TagEntry.element(ModPaintings.SHRIMP_KEY.identifier()))
+				.add(TagEntry.element(ModPaintings.WORLD_KEY.identifier()));
+	}
+}

@@ -51,6 +51,13 @@
     "creativemodetab.tutorialmod.fluorite_items": "Fluorite Items",
     "creativemodetab.tutorialmod.fluorite_blocks": "Fluorite Blocks",
 
+	"painting.tutorialmod.world.title": "World",
+	"painting.tutorialmod.world.author": "NanoAttack",
+	"painting.tutorialmod.shrimp.title": "Shrimp",
+	"painting.tutorialmod.shrimp.author": "NanoAttack",
+	"painting.tutorialmod.saw_them.title": "Saw Them",
+	"painting.tutorialmod.saw_them.author": "NanoAttack",
+
     "tooltip.tutorialmod.chisel": "Press §eShift§r for more Information!",
     "tooltip.tutorialmod.chisel.shift_down": "Chisels Blocks into other Blocks",
     "tooltip.tutorialmod.strawberry": "This is delicious!",
