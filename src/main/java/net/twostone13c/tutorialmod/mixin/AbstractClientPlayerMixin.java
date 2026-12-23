@@ -6,6 +6,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.twostone13c.tutorialmod.item.ModItems;
+import net.twostone13c.tutorialmod.item.custom.KaupenBowItem;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -17,14 +18,14 @@ public abstract class AbstractClientPlayerMixin extends Player {
 		super(level, gameProfile);
 	}
 	
-	@Inject(method = "getFieldOfViewModifier", at = @At(value = "TAIL"), cancellable = true)
+	@Inject(method = "getFieldOfViewModifier", at = @At("TAIL"), cancellable = true)
 	private void getFieldOfViewModifierMixin(boolean firstPerson, float effectScale, CallbackInfoReturnable<Float> info) {
-		float modifier = 1f;
-		
 		if (this.isUsingItem() && this.getUseItem().is(ModItems.KAUPEN_BOW)) {
-			float scale = Math.min(this.getTicksUsingItem() / 20.0F, 1.0F);
-			modifier *= 1.0F - Mth.square(scale) * 0.15F;
-			info.setReturnValue(Mth.lerp(effectScale, 1.0F, modifier));
+			float scale = Math.min(this.getTicksUsingItem() * KaupenBowItem.DRAW_TICKS_FOR_MAX_POWER / 20.0F, 1.0F);
+			float zoomModifier = 1.0F - Mth.square(scale) * 0.15F;
+			
+			float current = info.getReturnValue();
+			info.setReturnValue(Mth.lerp(effectScale, current, current * zoomModifier));
 		}
 	}
 }
