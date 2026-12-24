@@ -3,6 +3,7 @@
 	"item.tutorialmod.raw_fluorite": "Raw Fluorite",
 	"item.tutorialmod.chisel": "Chisel",
 	"item.tutorialmod.strawberry": "Strawberry",
+	"item.tutorialmod.strawberry_seeds": "Strawberry Seeds",
 	"item.tutorialmod.combustible_spores": "Combustible Spores",
 
 	"item.tutorialmod.obsidian_pickaxe": "Obsidian Pickaxe",
@@ -57,6 +58,8 @@
 	"painting.tutorialmod.shrimp.author": "NanoAttack",
 	"painting.tutorialmod.saw_them.title": "Saw Them",
 	"painting.tutorialmod.saw_them.author": "NanoAttack",
+
+	"block.tutorialmod.strawberry_crop": "Strawberry Crop",
 
 	"stat.tutorialmod.chisel_used": "Blocks Chiseled",
 

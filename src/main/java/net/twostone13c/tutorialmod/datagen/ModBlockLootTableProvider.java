@@ -2,6 +2,7 @@ package net.twostone13c.tutorialmod.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
+import net.minecraft.advancements.predicates.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ItemLike;
@@ -10,8 +11,10 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.twostone13c.tutorialmod.block.ModBlocks;
+import net.twostone13c.tutorialmod.block.custom.StrawberryCropBlock;
 import net.twostone13c.tutorialmod.item.ModItems;
 
 import java.util.concurrent.CompletableFuture;
@@ -43,6 +46,14 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
 		add(ModBlocks.FLUORITE_DEEPSLATE_ORE, createOreDrop(ModBlocks.FLUORITE_DEEPSLATE_ORE, ModItems.RAW_FLUORITE));
 		add(ModBlocks.FLUORITE_END_ORE, this.createOreDrops(ModBlocks.FLUORITE_END_ORE, ModItems.RAW_FLUORITE, 6, 10));
 		add(ModBlocks.FLUORITE_NETHER_ORE, this.createOreDrops(ModBlocks.FLUORITE_NETHER_ORE, ModItems.RAW_FLUORITE, 3, 7));
+		
+		this.add(ModBlocks.STRAWBERRY_CROP, this.createCropDrops(ModBlocks.STRAWBERRY_CROP, ModItems.STRAWBERRY, ModItems.STRAWBERRY_SEEDS,
+				MatchBlock.blockMatches(
+						this.blocks,
+						ModBlocks.STRAWBERRY_CROP,
+						StatePropertiesPredicate.Builder.properties()
+								.hasProperty(StrawberryCropBlock.AGE, StrawberryCropBlock.MAX_AGE)
+				)));
 	}
 
 	public LootTable.Builder createOreDrops(final Block block, ItemLike dropItem, int minCount, int maxCount) {

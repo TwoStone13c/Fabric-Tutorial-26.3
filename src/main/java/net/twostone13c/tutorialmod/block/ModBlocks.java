@@ -24,6 +24,7 @@ import net.twostone13c.tutorialmod.TutorialMod;
 import net.twostone13c.tutorialmod.block.custom.FluoriteLampBlock;
 import net.twostone13c.tutorialmod.block.custom.MagicBlock;
 import net.twostone13c.tutorialmod.block.custom.PedestalBlock;
+import net.twostone13c.tutorialmod.block.custom.StrawberryCropBlock;
 import org.jspecify.annotations.NonNull;
 
 import java.util.function.Consumer;
@@ -110,6 +111,14 @@ public class ModBlocks {
 	public static final Block PEDESTAL_BLOCK = registerBlock("pedestal",
 			properties -> new PedestalBlock(properties.strength(3f).requiresCorrectToolForDrops()));
 	
+	public static final Block STRAWBERRY_CROP = registerBlockWithoutBlockItem("strawberry_crop",
+			properties -> new StrawberryCropBlock(properties
+					.noCollision()
+					.randomTicks()
+					.instabreak()
+					.sound(BlockSoundSets.CROP)
+					.pushReaction(PushReaction.POPPED)));
+	
 	private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> function, Component... tooltips) {
 		Block toRegister 
 				= function.apply(BlockBehaviour.Properties.of().setId(
@@ -139,6 +148,18 @@ public class ModBlocks {
 				});
 	}
 
+	private static Block registerBlockWithoutBlockItem(String name, Function<BlockBehaviour.Properties, Block> function) {
+		Block toRegister
+				= function.apply(BlockBehaviour.Properties.of().setId(
+				ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(
+						TutorialMod.MOD_ID, name
+				))
+		));
+		return Registry.register(BuiltInRegistries.BLOCK, Identifier.fromNamespaceAndPath(
+				TutorialMod.MOD_ID, name
+		), toRegister);
+	}
+	
 	private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> function) {
 		Block toRegister
 				= function.apply(BlockBehaviour.Properties.of().setId(

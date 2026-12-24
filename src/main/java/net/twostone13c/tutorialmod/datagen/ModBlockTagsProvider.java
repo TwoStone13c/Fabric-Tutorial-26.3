@@ -92,6 +92,9 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
 
 		builder(BlockTags.TRAPDOORS)
 				.add(key(ModBlocks.FLUORITE_TRAPDOOR));
+		
+		builder(BlockTags.CROPS)
+				.add(key(ModBlocks.STRAWBERRY_CROP));
 	}
 
 	private ResourceKey<Block> key(Block block) {

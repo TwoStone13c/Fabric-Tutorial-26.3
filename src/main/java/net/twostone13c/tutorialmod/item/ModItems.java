@@ -7,13 +7,11 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.twostone13c.tutorialmod.TutorialMod;
+import net.twostone13c.tutorialmod.block.ModBlocks;
 import net.twostone13c.tutorialmod.datagen.ModFuelsDataProvider;
 import net.twostone13c.tutorialmod.food.ModFoods;
 import net.twostone13c.tutorialmod.item.custom.BedrockPickaxeItem;
@@ -62,7 +60,7 @@ public class ModItems {
 	public static final Item FLUORITE_AXE = registerItem("fluorite_axe",
 			properties -> new Item(properties.axe(ModToolMaterials.FLUORITE, 6f, -3.2f)));
 	public static final Item FLUORITE_HOE = registerItem("fluorite_hoe",
-			properties -> new Item(properties.shovel(ModToolMaterials.FLUORITE, 0f, -3.0f)));
+			properties -> new Item(properties.hoe(ModToolMaterials.FLUORITE, 0f, -3.0f)));
 	public static final Item FLUORITE_SPEAR = registerItem("fluorite_spear",
 			properties -> new Item(properties.spear(ModToolMaterials.FLUORITE, 0.95F, 0.95F, 0.6F,
 					2.5F, 11.0F, 6.75F, 5.1F, 11.25F, 4.6F)));
@@ -85,6 +83,9 @@ public class ModItems {
 	public static final Item FLUORITE_HORSE_ARMOR = registerItem("fluorite_horse_armor",
 			properties -> new Item(properties.horseArmor(ModArmorMaterials.FLUORITE_ARMOR_MATERIAL)));
 	
+	public static final Item STRAWBERRY_SEEDS = registerItem("strawberry_seeds",
+			properties -> new BlockItem(ModBlocks.STRAWBERRY_CROP ,properties.useItemDescriptionPrefix()));
+
 	private static Item registerItem(String name, Function<Item.Properties, Item> function) {
 		return Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TutorialMod.MOD_ID, name),
 				function.apply(new Item.Properties().setId(

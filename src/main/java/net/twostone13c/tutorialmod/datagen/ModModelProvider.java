@@ -18,6 +18,7 @@ import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.item.Item;
 import net.twostone13c.tutorialmod.block.ModBlocks;
 import net.twostone13c.tutorialmod.block.custom.FluoriteLampBlock;
+import net.twostone13c.tutorialmod.block.custom.StrawberryCropBlock;
 import net.twostone13c.tutorialmod.data.ModDataComponents;
 import net.twostone13c.tutorialmod.item.ModItems;
 import net.twostone13c.tutorialmod.item.custom.KaupenBowItem;
@@ -61,6 +62,8 @@ public class ModModelProvider extends FabricModelProvider {
 						new MultiVariant(WeightedList.<Variant>builder().add(new Variant(lampOffIdentifier)).build()))));
 		
 		blockModelGenerators.createNonTemplateModelBlock(ModBlocks.PEDESTAL_BLOCK);
+		
+		blockModelGenerators.createCropBlock(ModBlocks.STRAWBERRY_CROP, StrawberryCropBlock.AGE, 0, 1, 2, 3, 4, 5);
 	}
 
 	@Override
