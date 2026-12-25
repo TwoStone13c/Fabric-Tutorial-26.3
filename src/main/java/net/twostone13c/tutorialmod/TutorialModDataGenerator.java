@@ -16,6 +16,7 @@ public class TutorialModDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(ModBlockLootTableProvider::new);
 		pack.addProvider(ModRecipeProvider::new);
 		pack.addProvider(ModFuelsDataProvider::new);
+		pack.addProvider(ModCompostablesDataProvider::new);
 		pack.addProvider(ModItemTagsProvider::new);
 		pack.addProvider(ModEquipmentAssetProvider::new);
 		pack.addProvider(ModRegistryDataProvider::new);
