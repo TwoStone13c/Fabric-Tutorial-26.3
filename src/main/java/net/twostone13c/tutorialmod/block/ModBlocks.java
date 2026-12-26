@@ -21,10 +21,7 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.twostone13c.tutorialmod.TutorialMod;
-import net.twostone13c.tutorialmod.block.custom.FluoriteLampBlock;
-import net.twostone13c.tutorialmod.block.custom.MagicBlock;
-import net.twostone13c.tutorialmod.block.custom.PedestalBlock;
-import net.twostone13c.tutorialmod.block.custom.StrawberryCropBlock;
+import net.twostone13c.tutorialmod.block.custom.*;
 import org.jspecify.annotations.NonNull;
 
 import java.util.function.Consumer;
@@ -117,6 +114,13 @@ public class ModBlocks {
 					.randomTicks()
 					.instabreak()
 					.sound(BlockSoundSets.CROP)
+					.pushReaction(PushReaction.POPPED)));
+
+	public static final Block HONEY_BERRY_BUSH = registerBlockWithoutBlockItem("honey_berry_bush",
+			properties -> new HoneyBerryBushBlock(properties
+					.randomTicks()
+					.instabreak()
+					.sound(BlockSoundSets.SWEET_BERRY_BUSH)
 					.pushReaction(PushReaction.POPPED)));
 	
 	private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> function, Component... tooltips) {

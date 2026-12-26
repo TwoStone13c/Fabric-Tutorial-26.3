@@ -7,6 +7,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
@@ -14,6 +15,7 @@ import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.twostone13c.tutorialmod.block.ModBlocks;
+import net.twostone13c.tutorialmod.block.custom.HoneyBerryBushBlock;
 import net.twostone13c.tutorialmod.block.custom.StrawberryCropBlock;
 import net.twostone13c.tutorialmod.item.ModItems;
 
@@ -54,6 +56,32 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
 						StatePropertiesPredicate.Builder.properties()
 								.hasProperty(StrawberryCropBlock.AGE, StrawberryCropBlock.MAX_AGE)
 				)));
+
+		this.add(
+				ModBlocks.HONEY_BERRY_BUSH,
+				block -> this.applyExplosionDecay(
+						block,
+						LootTable.lootTable()
+								.withPool(
+										LootPool.lootPool()
+												.when(
+														MatchBlock.blockMatches(this.blocks, ModBlocks.HONEY_BERRY_BUSH, StatePropertiesPredicate.Builder.properties().hasProperty(HoneyBerryBushBlock.AGE, 3))
+												)
+												.add(LootItem.lootTableItem(ModItems.HONEY_BERRIES))
+												.apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 3)))
+												.apply(ApplyBonusCount.addUniformBonusCount(this.enchantments.getOrThrow(Enchantments.FORTUNE)))
+								)
+								.withPool(
+										LootPool.lootPool()
+												.when(
+														MatchBlock.blockMatches(this.blocks, ModBlocks.HONEY_BERRY_BUSH, StatePropertiesPredicate.Builder.properties().hasProperty(HoneyBerryBushBlock.AGE, 2))
+												)
+												.add(LootItem.lootTableItem(ModItems.HONEY_BERRIES))
+												.apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2)))
+												.apply(ApplyBonusCount.addUniformBonusCount(this.enchantments.getOrThrow(Enchantments.FORTUNE)))
+								)
+				)
+		);
 	}
 
 	public LootTable.Builder createOreDrops(final Block block, ItemLike dropItem, int minCount, int maxCount) {

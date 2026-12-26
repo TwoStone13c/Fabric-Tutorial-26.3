@@ -43,6 +43,10 @@ public class ModItems {
 		}
 	});
 
+	public static final Item HONEY_BERRIES = registerItem("honey_berries", properties -> new BlockItem(ModBlocks.HONEY_BERRY_BUSH, properties
+			.useItemDescriptionPrefix()
+			.food(ModFoods.HONEY_BERRIES, ModFoods.HONEY_BERRIES_CONSUMABLE)));
+
 	public static final Item OBSIDIAN_PICKAXE = registerItem("obsidian_pickaxe", properties -> new Item(properties
 			.pickaxe(ModToolMaterials.OBSIDIAN, 5.0f, -1.8f)));
 
