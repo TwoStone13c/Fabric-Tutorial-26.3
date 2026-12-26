@@ -94,6 +94,10 @@ public class ModItems {
 					.useItemDescriptionPrefix()
 					.compostable(ModCompostablesDataProvider.STRAWBERRY_SEED_COMPOSTABLE)));
 
+	public static final Item RICE_SHOOT = registerItem("rice_shoot",
+			properties -> new PlaceOnFluidBlockItem(ModBlocks.RICE_CROP, properties
+					.useItemDescriptionPrefix()));
+
 	private static Item registerItem(String name, Function<Item.Properties, Item> function) {
 		return Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TutorialMod.MOD_ID, name),
 				function.apply(new Item.Properties().setId(

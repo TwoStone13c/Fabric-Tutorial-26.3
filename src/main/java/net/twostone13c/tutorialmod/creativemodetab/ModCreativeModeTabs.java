@@ -40,8 +40,12 @@ public class ModCreativeModeTabs {
 						output.accept(ModItems.RAW_FLUORITE);
 						output.accept(ModItems.CHISEL);
 						output.accept(ModItems.HONEY_BERRIES);
+
 						output.accept(ModItems.STRAWBERRY);
 						output.accept(ModItems.STRAWBERRY_SEEDS);
+
+						output.accept(ModItems.RICE_SHOOT);
+
 						output.accept(ModItems.COMBUSTIBLE_SPORES);
 					})
 					.build());

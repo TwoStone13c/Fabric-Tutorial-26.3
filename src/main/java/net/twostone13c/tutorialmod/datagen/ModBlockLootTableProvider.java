@@ -16,6 +16,7 @@ import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.twostone13c.tutorialmod.block.ModBlocks;
 import net.twostone13c.tutorialmod.block.custom.HoneyBerryBushBlock;
+import net.twostone13c.tutorialmod.block.custom.RiceCropBlock;
 import net.twostone13c.tutorialmod.block.custom.StrawberryCropBlock;
 import net.twostone13c.tutorialmod.item.ModItems;
 
@@ -55,6 +56,14 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
 						ModBlocks.STRAWBERRY_CROP,
 						StatePropertiesPredicate.Builder.properties()
 								.hasProperty(StrawberryCropBlock.AGE, StrawberryCropBlock.MAX_AGE)
+				)));
+
+		this.add(ModBlocks.RICE_CROP, this.createCropDrops(ModBlocks.RICE_CROP, ModItems.RICE_SHOOT, ModItems.RICE_SHOOT,
+				MatchBlock.blockMatches(
+						this.blocks,
+						ModBlocks.RICE_CROP,
+						StatePropertiesPredicate.Builder.properties()
+								.hasProperty(RiceCropBlock.AGE, RiceCropBlock.MAX_AGE)
 				)));
 
 		this.add(

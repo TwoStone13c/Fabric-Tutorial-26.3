@@ -19,6 +19,7 @@ import net.minecraft.world.item.Item;
 import net.twostone13c.tutorialmod.block.ModBlocks;
 import net.twostone13c.tutorialmod.block.custom.FluoriteLampBlock;
 import net.twostone13c.tutorialmod.block.custom.HoneyBerryBushBlock;
+import net.twostone13c.tutorialmod.block.custom.RiceCropBlock;
 import net.twostone13c.tutorialmod.block.custom.StrawberryCropBlock;
 import net.twostone13c.tutorialmod.data.ModDataComponents;
 import net.twostone13c.tutorialmod.item.ModItems;
@@ -65,6 +66,8 @@ public class ModModelProvider extends FabricModelProvider {
 		blockModelGenerators.createNonTemplateModelBlock(ModBlocks.PEDESTAL_BLOCK);
 		
 		blockModelGenerators.createCropBlock(ModBlocks.STRAWBERRY_CROP, StrawberryCropBlock.AGE, 0, 1, 2, 3, 4, 5);
+
+		blockModelGenerators.createCropBlock(ModBlocks.RICE_CROP, RiceCropBlock.AGE, 0, 1, 2, 3, 4, 5, 6, 7);
 
 		blockModelGenerators.createCrossBlock(ModBlocks.HONEY_BERRY_BUSH, BlockModelGenerators.PlantType.NOT_TINTED, HoneyBerryBushBlock.AGE, 0, 1, 2, 3);
 	}

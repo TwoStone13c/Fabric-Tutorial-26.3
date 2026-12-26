@@ -122,6 +122,14 @@ public class ModBlocks {
 					.instabreak()
 					.sound(BlockSoundSets.SWEET_BERRY_BUSH)
 					.pushReaction(PushReaction.POPPED)));
+
+	public static final Block RICE_CROP = registerBlockWithoutBlockItem("rice_crop",
+			properties -> new RiceCropBlock(properties
+					.noCollision()
+					.randomTicks()
+					.instabreak()
+					.sound(BlockSoundSets.CROP)
+					.pushReaction(PushReaction.POPPED)));
 	
 	private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> function, Component... tooltips) {
 		Block toRegister 
