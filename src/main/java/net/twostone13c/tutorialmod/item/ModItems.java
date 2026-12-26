@@ -110,15 +110,15 @@ public class ModItems {
 		
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(
 				output -> {
-					output.accept(OBSIDIAN_PICKAXE);
-					output.accept(BEDROCK_PICKAXE);
+					output.insertAfter(Items.NETHERITE_PICKAXE, OBSIDIAN_PICKAXE);
+					output.insertAfter(OBSIDIAN_PICKAXE, BEDROCK_PICKAXE);
 				}
 		);
 
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(
 				output -> {
-					output.accept(FLUORITE);
-					output.accept(RAW_FLUORITE);
+					output.insertAfter(Items.IRON_INGOT, FLUORITE);
+					output.insertAfter(Items.RAW_IRON, RAW_FLUORITE);
 				});
 	}
 	
