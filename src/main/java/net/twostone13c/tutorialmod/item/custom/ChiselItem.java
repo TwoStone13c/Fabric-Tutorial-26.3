@@ -2,6 +2,7 @@ package net.twostone13c.tutorialmod.item.custom;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -15,6 +16,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.twostone13c.tutorialmod.block.ModBlocks;
 import net.twostone13c.tutorialmod.data.ModDataComponents;
+import net.twostone13c.tutorialmod.sound.ModSounds;
 import net.twostone13c.tutorialmod.stat.ModStats;
 import org.jspecify.annotations.NonNull;
 
@@ -61,6 +63,8 @@ public class ChiselItem extends Item {
 
             assert context.getPlayer() != null;
             context.getItemInHand().hurtAndBreak(1, context.getPlayer(), context.getHand());
+			level.playSound(null, context.getClickedPos(), ModSounds.CHISEL_USE,
+					SoundSource.BLOCKS, 7.5f, 0.8F + level.getRandom().nextFloat() * 0.4F);
 			
 			context.getItemInHand().set(ModDataComponents.COORDINATES, context.getClickedPos());
 			

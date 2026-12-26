@@ -65,6 +65,7 @@
 	"block.tutorialmod.rice_crop": "Rice Crop",
 
 	"stat.tutorialmod.chisel_used": "Blocks Chiseled",
+	"sounds.tutorialmod.chisel_use": "Using Chisel",
 
     "tooltip.tutorialmod.chisel": "Press §eShift§r for more Information!",
     "tooltip.tutorialmod.chisel.shift_down": "Chisels Blocks into other Blocks",
